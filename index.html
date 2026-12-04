@@ -340,8 +340,8 @@ button.inner:active{opacity:.72;transform:scale(.98)}
 'use strict';
 const KEY='utsunomiya-2026-v2', OLDKEY='tochigi-field-archive-v1';
 const DAYS=[
-{id:'d5',date:'2026-12-15',md:'12/15',wd:'二',name:'新宿出發・日光世界遺產',area:'新宿 → 日光 → 宇都宮',desc:'09:00 從新宿租車出發，參拜日光東照宮、二荒山神社，晚上抵達栃木宇都宮萬楓酒店。',hotel:true},
-{id:'d6',date:'2026-12-16',md:'12/16',wd:'三',name:'竹林、石材與宇都宮',area:'若山農場 → 大谷 → 市區',desc:'竹林晨光、地下採石場與大谷石建築；夜宿同一間萬楓酒店。',hotel:true},
+{id:'d5',date:'2026-12-15',md:'12/15',wd:'二',name:'新宿出發・日光世界遺產',area:'新宿 → 日光',desc:'09:00 從新宿租車出發，參拜日光東照宮、日光二荒山神社，夜宿栃木日光萬楓酒店。',hotel:'nikko'},
+{id:'d6',date:'2026-12-16',md:'12/16',wd:'三',name:'竹林、石材與宇都宮',area:'日光 → 若山農場 → 大谷 → 宇都宮',desc:'從日光退房，走訪若山農場及大谷石建築，晚上入住栃木宇都宮萬楓酒店。',hotel:'utsunomiya'},
 {id:'d7',date:'2026-12-17',md:'12/17',wd:'四',name:'成田機場・返高雄',area:'宇都宮 → 成田 T2',desc:'全團同車前往成田機場；司機不搭機，直接於 T2 出發層送行。IT281 13:00 起飛。',flight:true}];
 const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const STOPS={
@@ -349,31 +349,35 @@ d5:[
 {id:'d5a',time:'09:00 – 11:30',name:'新宿取車自駕出發，前往日光',detail:'路線：東北自動車道 → 日光宇都宮道路。預估車程約 2 小時至 2 小時 15 分，09:00–11:30 保留取車與交通緩衝。',alert:'12 月中旬山區可能結霜或出現黑冰；請事前向租車公司確認雪胎（Studless Tires）與 ETC 卡，並依氣象與路況調整。',map:M('東武日光駅')},
 {id:'d5b',time:'11:30 – 12:45',name:'日光站周邊停車＆湯波午餐',detail:'建議在東武日光站或 JR 日光站周邊收費停車場停車，換巴士進入世界遺產區，避開山區坡道可能的冰面。若天氣與道路良好，可評估東照宮附近停車場。品嚐湯波（腐皮）料理及炸腐皮饅頭。',map:M('東武日光駅 駐車場')},
 {id:'d5c',time:'12:45 – 15:45',name:'日光東照宮＆日光二荒山神社',detail:'從東武日光站前 2B 站牌搭世界遺產巡遊巴士至「表參道」（預估 8–10 分，依當天班次為準）。觀察陽明門、三猿、眠貓、鳴龍，再順遊二荒山神社。',alert:'冬季時間：東照宮 09:00–16:00，15:30 最終入場。若遇人潮，先參觀東照宮。',map:M('日光東照宮')},
-{id:'d5d',time:'16:00 – 16:40',name:'前往萬楓酒店・入住',detail:'Fairfield by Marriott Tochigi Utsunomiya。預計車程 35–40 分鐘（實際視路況）。12/15、12/16 連住兩晚，使用飯店平面停車場，免搬行李。',map:M('Fairfield by Marriott Tochigi Utsunomiya')},
-{id:'d5e',time:'17:00 – 21:00',name:'来らっせ餃子之夜＆湯処あぐり',detail:'開車進宇都宮市區，到 MEGA 唐吉訶德 B1 的「来らっせ本店」品嚐餃子名店。返飯店後步行前往道之驛浪漫村「湯処あぐり」泡天然溫泉。晚餐若延遲，可改考慮「ザ・グランドスパ南大門」。',alert:'湯処あぐり官方營業至 21:00、最後受付 20:30；餃子店與替代溫泉請確認當日營業時間。',map:M('来らっせ本店 宇都宮')}],
+{id:'d5d',time:'16:00 – 16:40',name:'栃木日光萬楓酒店・入住',detail:'Fairfield by Marriott Tochigi Nikko，日光市所野 1541-3。15:00 後入住，飯店有免費停車。由東照宮返回取車後，直接前往日光的飯店。',map:M('Fairfield by Marriott Tochigi Nikko 1541-3 Tokorono')},
+{id:'d5e',time:'18:00 – 19:30',name:'日光晚餐・Green Terrace（建議）',detail:'入住後可到同在所野的 The Green Terrace Nikko，品嚐霧降高原牛或漢堡排。這是建議餐廳，尚未訂位。',map:M('The Green Terrace Nikko 1550-41 Tokorono')}],
 d6:[
-{id:'d6a',time:'08:15 – 08:55',name:'飯店咖啡＆浪漫村烘焙坊早餐',detail:'在萬楓酒店大廳享用咖啡，再到隔壁道之驛宇都宮浪漫村找麵包早餐；出發前確認烘焙店當日開門時間。',map:M('道の駅うつのみや ろまんちっく村')},
-{id:'d6b',time:'09:00 – 10:30',name:'若竹の杜 若山農場：竹林散步＆竹器抹茶',detail:'從飯店開車約 5–7 分鐘。漫步孟宗竹、金明竹竹林，觀察冬季低角度陽光與竹影。曾為《神劍闖江湖》《王者天下》取景地。期待體驗竹杯抹茶與和菓子，並詢問竹杯是否可帶走。',alert:'12/16 為週三，官方竹杯抹茶主要在週末／國定假日提供，平日不保證有茶席；務必提前聯繫確認。即使無抹茶仍可竹林散步。',map:M('若竹の杜 若山農場')},
+{id:'d6a',time:'08:15 – 09:30',name:'日光萬楓退房・前往若山農場',detail:'早餐後從栃木日光萬楓退房，帶齊行李再開車往若山農場。出發前看當天導航與路況；若有結冰，不必趕原定時段。',map:M('若竹の杜 若山農場')},
+{id:'d6b',time:'09:30 – 10:30',name:'若竹の杜 若山農場：竹林散步＆竹器抹茶',detail:'從日光出發，車程以當天導航為準。漫步孟宗竹、金明竹竹林，觀察冬季低角度陽光與竹影。曾為《神劍闖江湖》《王者天下》取景地。期待體驗竹杯抹茶與和菓子，並詢問竹杯是否可帶走。',alert:'12/16 為週三，官方竹杯抹茶主要在週末／國定假日提供，平日不保證有茶席；務必提前聯繫確認。即使無抹茶仍可竹林散步。',map:M('若竹の杜 若山農場')},
 {id:'d6c',time:'10:45 – 12:45',name:'大谷資料館、ROCKSIDE MARKET＆大谷寺',detail:'從若山農場車程約 15 分鐘。探索地下約 30 公尺的巨大採石遺跡，留意石壁肌理和光線；出館後走訪 ROCKSIDE MARKET，再順遊大谷寺與岩壁上的和平觀音。',alert:'冬季 09:30–16:30（16:00 最終入館）；12–3 月週二休館，週三通常開館，另須留意臨時休館。',map:M('大谷資料館')},
-{id:'d6d',time:'13:15 – 15:15',name:'宇都宮餃子午餐＆宇都宮二荒山神社',detail:'開車進市區（約 15–20 分鐘）。選前晚未吃到的餃子名店，如正嗣宮島本店或香蘭；之後散步到市中心的宇都宮二荒山神社。注意各店休息日與排隊。',map:M('宇都宮二荒山神社')},
+{id:'d6d',time:'13:15 – 15:15',name:'宇都宮餃子午餐＆宇都宮二荒山神社',detail:'開車進市區（約 15–20 分鐘）。想進市區時可選正嗣宮島本店或香蘭等餃子名店；之後散步到市中心的宇都宮二荒山神社。注意各店休息日與排隊。',map:M('宇都宮二荒山神社')},
 {id:'d6e',time:'15:15 – 17:30',name:'宇都宮 LRT 輕軌／松峰天主堂',detail:'二選一：體驗黃黑配色的芳賀・宇都宮 LRT，或拜訪以大谷石建造的哥德式「松峰天主教教會」。若搭輕軌，先找合適停車點並確認來回班次。',map:M('カトリック松が峰教会')},
-{id:'d6f',time:'18:00 – 20:30',name:'宇都宮特色晚餐・整理行李',detail:'市區享用栃木和牛燒肉或居酒屋；時間允許可安排「ベルさくらの湯」泡湯。返回萬楓酒店整理隔天回國行李。',map:M('Fairfield by Marriott Tochigi Utsunomiya')}],
+{id:'d6f',time:'18:00 – 20:30',name:'栃木宇都宮萬楓酒店・入住',detail:'Fairfield by Marriott Tochigi Utsunomiya，宇都宮市新里町丙 260-1。15:00 後入住，飯店有免費停車。晚餐可視當天安排，在大谷或飯店附近用餐，再整理隔天送機行李。',map:M('Fairfield by Marriott Tochigi Utsunomiya 260-1 Nissatomachi')}],
 d7:[
-{id:'d7a',time:'08:00',name:'退房・全團自駕往成田',detail:'建議路線：北關東自動車道 → 友部 JCT → 常磐自動車道 → 圈央道 → 成田。依實際導航行駛；可避開東京都心，但不保證全程無塞車。',alert:'約 2 小時僅供初估，距離、收費與抵達時間需依當天導航確認；建議留充裕機場緩衝。',map:M('成田国際空港 第2ターミナル')},
+{id:'d7a',time:'08:00',name:'宇都宮萬楓退房・自駕往成田',detail:'從栃木宇都宮萬楓出發。建議路線：北關東自動車道 → 友部 JCT → 常磐自動車道 → 圈央道 → 成田。依實際導航行駛；可避開東京都心，但不保證全程無塞車。',alert:'約 2 小時僅供初估，距離、收費與抵達時間需依當天導航確認；建議留充裕機場緩衝。',map:M('成田国際空港 第2ターミナル')},
 {id:'d7b',time:'10:15 – 10:30',name:'成田機場 T2 出發層落客',detail:'司機當天不返國；車輛抵達第二航廈指定落客區後，返國成員攜行李下車，司機再自行離開。停靠須遵守現場規範。',map:M('成田国際空港 第2ターミナル')},
 {id:'d7c',time:'10:30 – 12:15',name:'虎航 IT281 報到托運、安檢與免稅店',detail:'目標 10:30 前到台灣虎航櫃檯辦理報到及託運，之後安檢與出境。預留時間找正確櫃檯、航廈及登機門。',alert:'以航空公司當日公告為準；起飛前 45 分鐘（12:15）為完成報到的最晚警戒點，切勿壓線。',map:M('成田国際空港 第2ターミナル')},
 {id:'d7d',time:'13:00',name:'IT281 成田起飛・返抵高雄',detail:'台灣虎航 IT281：預定 NRT 13:00 起飛，KHH 約 16:40 抵達（台灣時間）。依電子機票與當日航班公告為準。',map:M('高雄國際機場')}]};
 const CHECKS=[
 {id:'c1',text:'確認 12/15 新宿租車已加選雪胎（Studless Tires）與 ETC 卡'},
-{id:'c2',text:'確認 12/15、12/16 連住萬楓酒店兩晚及停車安排'},
+{id:'c2',text:'確認住宿與停車：12/15 日光萬楓、12/16 宇都宮萬楓'},
 {id:'c3',text:'聯絡若山農場確認週三竹器抹茶、和菓子及竹杯帶回規則'},
 {id:'c4',text:'出發前查詢日光道路結冰／降雪與停車場狀況'},
 {id:'c5',text:'確認 IT281 的航廈、報到截止時間與託運行李'},
 {id:'c6',text:'12/17 當天查看宇都宮 → 成田機場導航交通時間'}];
 const CATS=['交通','住宿','飲食','門票','購物','其他'];
-const HOTEL_MAP=M('Fairfield by Marriott Tochigi Utsunomiya');
+const HOTELS={
+ nikko:{name:'栃木日光萬楓酒店',night:'12/15 入住・12/16 退房',address:'日光市所野 1541-3',map:M('Fairfield by Marriott Tochigi Nikko 1541-3 Tokorono')},
+ utsunomiya:{name:'栃木宇都宮萬楓酒店',night:'12/16 入住・12/17 退房',address:'宇都宮市新里町丙 260-1',map:M('Fairfield by Marriott Tochigi Utsunomiya 260-1 Nissatomachi')}
+};
+const hotelCard=(hotel,title)=>`<div class="section hotel"><h2>${title}</h2><h3>${hotel.name}</h3><p>${hotel.night}・${hotel.address}・免費停車</p><a class="btn dark" href="${hotel.map}" target="_blank" rel="noopener">飯店導航${I('out')}</a></div>`;
 /* how you get to each stop — shown as a connector above it */
-const MOVES={d5a:['car','新宿 → 日光　約 2 小時–2 小時 15 分'],d5c:['bus','2B 站牌搭巡遊巴士　8–10 分'],d5d:['car','日光 → 宇都宮　35–40 分'],d5e:['car','開車進宇都宮市區'],d6a:['walk','飯店隔壁，步行'],d6b:['car','5–7 分'],d6c:['car','約 15 分'],d6d:['car','15–20 分'],d7a:['car','宇都宮 → 成田　約 2 小時（依當天導航）']};
+const MOVES={d5a:['car','新宿 → 日光　約 2 小時–2 小時 15 分'],d5c:['bus','2B 站牌搭巡遊巴士　8–10 分'],d5d:['car','前往日光市所野'],d5e:['car','同在日光市所野'],d6a:['car','日光萬楓 → 若山農場（依當天導航）'],d6c:['car','約 15 分'],d6d:['car','視當日安排'],d7a:['car','宇都宮 → 成田　約 2 小時（依當天導航）']};
 const DAYIMG={d5:'day1',d6:'day2',d7:'day3'};
 const img=(n,cls,alt,eager)=>`<img class="${cls}" src="img/${n}-s.jpg" srcset="img/${n}-s.jpg 720w, img/${n}.jpg 1200w" sizes="(min-width:860px) 760px, 100vw" width="1200" height="1800" alt="${alt}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
 const I=(id,cls='')=>`<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -424,7 +428,7 @@ function openDay(id){selectedDay=id;go('route')}
 
 /* schematic route map with landmark icons — not to scale. Layers: background → routes → landmarks → names and dates */
 const LM='img/landmarks.svg';
-const MAP={"vb": [340, 280], "bg": "<path fill=\"#DFE2D9\" d=\"M0 104H44V150H76V196H104V280H0Z\"/>", "pts": {"sj": {"x": 130, "y": 236, "icon": "shinjuku", "name": "新宿", "lx": 148, "ly": 241, "an": "start", "sub": "12/15 出發"}, "nk": {"x": 60, "y": 40, "icon": "torii", "name": "日光", "lx": 78, "ly": 45, "an": "start"}, "ht": {"x": 150, "y": 98, "icon": "hotel", "name": "飯店", "lx": 132, "ly": 103, "an": "end"}, "wf": {"x": 222, "y": 50, "icon": "bamboo", "name": "若山農場", "lx": 240, "ly": 55, "an": "start"}, "oy": {"x": 214, "y": 140, "icon": "oya", "name": "大谷", "lx": 232, "ly": 145, "an": "start"}, "uc": {"x": 250, "y": 112, "icon": "gyoza", "name": "宇都宮市區", "lx": 268, "ly": 117, "an": "start"}, "nr": {"x": 282, "y": 226, "icon": "narita", "name": "成田 T2", "lx": 282, "ly": 256, "an": "middle", "sub": "12/17 抵達"}}, "legs": {"d5": ["sj", "nk", "ht"], "d6": ["ht", "wf", "oy", "uc"], "d7": ["ht", "nr"]}, "style": {"d5": {"c": "#202521", "dash": ""}, "d6": {"c": "#4f6453", "dash": "1 5"}, "d7": {"c": "#202521", "dash": "8 5"}}, "dates": {"d5": [84, 150, "end"], "d6": [176, 64, "end"], "d7": [238, 166, "start"]}, "arrow": ["sj", "nk", "d5"], "aria": "路線示意圖：12/15 從新宿出發到日光，再到宇都宮的飯店；12/16 在宇都宮周邊移動，若山農場、大谷、宇都宮市區；12/17 從飯店前往成田 T2"};
+const MAP={"vb":[340,280],"bg":"<path fill=\"#DFE2D9\" d=\"M0 104H44V150H76V196H104V280H0Z\"/>","pts":{"sj":{"x":130,"y":236,"icon":"shinjuku","name":"新宿","lx":148,"ly":241,"an":"start","sub":"12/15 出發"},"nk":{"x":60,"y":40,"icon":"torii","name":"日光","lx":78,"ly":45,"an":"start","sub":"12/15 住宿"},"ht":{"x":150,"y":98,"icon":"hotel","name":"宇都宮萬楓","lx":132,"ly":103,"an":"end","sub":"12/16 住宿"},"wf":{"x":222,"y":50,"icon":"bamboo","name":"若山農場","lx":240,"ly":55,"an":"start"},"oy":{"x":214,"y":140,"icon":"oya","name":"大谷","lx":232,"ly":145,"an":"start"},"uc":{"x":250,"y":112,"icon":"gyoza","name":"宇都宮市區","lx":268,"ly":117,"an":"start"},"nr":{"x":282,"y":226,"icon":"narita","name":"成田 T2","lx":282,"ly":256,"an":"middle","sub":"12/17 抵達"}},"legs":{"d5":["sj","nk"],"d6":["nk","wf","oy","uc","ht"],"d7":["ht","nr"]},"style":{"d5":{"c":"#202521","dash":""},"d6":{"c":"#4f6453","dash":"1 5"},"d7":{"c":"#202521","dash":"8 5"}},"dates":{"d5":[84,150,"end"],"d6":[176,64,"end"],"d7":[238,166,"start"]},"arrow":["sj","nk","d5"],"aria":"路線示意圖：12/15 新宿至日光並在日光住宿；12/16 從日光出發，遊若山農場、大谷與宇都宮，夜宿宇都宮；12/17 從宇都宮前往成田 T2。"};
 let mapFocus=null;
 function routeMap(active,where){
  const f=active||null,dim=id=>f&&f!==id,ids=DAYS.map(d=>d.id),P=MAP.pts,RR=17,S=30;
@@ -455,7 +459,7 @@ function pickCoverDay(id){openDay(id)}
 function renderToday(){
  const t=tripDay(),left=daysUntil();let status,below='';
  if(t){const s=currentStop(t),tm=s?times(s.time):null;
-  status=`<div class="lead">${s?`<div class="state">${tm.start<=nowMin()?'正在進行':'下一站'}・<span class="num">${esc(s.time)}</span></div><h2>${esc(s.name)}</h2><div class="btnrow"><a class="btn accent" href="${esc(s.map)}" target="_blank" rel="noopener">導航${I('out')}</a><button class="btn ghost" onclick="openDay('${t.id}')">今天全部行程</button></div>`:`<h2>今天的行程都完成了，辛苦了。</h2><div class="btnrow"><a class="btn accent" href="${HOTEL_MAP}" target="_blank" rel="noopener">回飯店導航${I('out')}</a></div>`}</div>`}
+  status=`<div class="lead">${s?`<div class="state">${tm.start<=nowMin()?'正在進行':'下一站'}・<span class="num">${esc(s.time)}</span></div><h2>${esc(s.name)}</h2><div class="btnrow"><a class="btn accent" href="${esc(s.map)}" target="_blank" rel="noopener">導航${I('out')}</a><button class="btn ghost" onclick="openDay('${t.id}')">今天全部行程</button></div>`:`<h2>今天的行程都完成了，辛苦了。</h2><div class="btnrow"><a class="btn accent" href="${HOTELS[t.hotel||"utsunomiya"].map}" target="_blank" rel="noopener">回飯店導航${I('out')}</a></div>`}</div>`}
  else if(left>0){const todo=CHECKS.filter(c=>!state.checks[c.id]);
   status=`<div class="lead"><h2>還有 <span class="num">${left}</span> 天出發</h2><p>12/15（二）09:00 在新宿取車，往日光出發。</p></div>`;
   below=`<div class="section"><h2>出發前還要確認<span class="count num">${todo.length}</span></h2>${todo.length?todo.slice(0,3).map(c=>checkRow(c,'renderToday')).join('')+(todo.length>3?`<button class="more" onclick="go('check')">還有 ${todo.length-3} 項${I('right')}</button>`:''):'<p class="empty">全部確認完成，可以安心出發。</p>'}</div>`}
@@ -463,7 +467,7 @@ function renderToday(){
  settle();document.getElementById('page-today').innerHTML=`${tripCover(false,status,below)}
  ${bento()}
  <div class="section"><h2>三天路線</h2>${routeMap(mapFocus,'today')}${dayLinks()}</div>
- <div class="section hotel"><h2>住宿</h2><h3>Fairfield by Marriott Tochigi Utsunomiya</h3><p>栃木宇都宮萬楓酒店・12/15、12/16 連住兩晚・免費平面停車</p><a class="btn dark" href="${HOTEL_MAP}" target="_blank" rel="noopener">飯店導航${I('out')}</a></div>`}
+  ${hotelCard(HOTELS.nikko,"12/15 住宿")}${hotelCard(HOTELS.utsunomiya,"12/16 住宿")}`}
 
 /* soft bento: overview tiles. Values animate only when they change. */
 const bentoPrev={};let tabPrev=null;
@@ -494,7 +498,7 @@ function renderRoute(){
  <p class="daydesc">${esc(d.desc)}</p>${routeMap(d.id,'route')}<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${st.length}" aria-valuenow="${dn}"><i style="width:${dn/st.length*100}%"></i></div><div class="dayprog">${dn} / ${st.length} 站完成</div>
  <ol class="timeline">${st.map(s=>{const tm=times(s.time),on=!!state.done[s.id],now=cur&&cur.id===s.id,mv=MOVES[s.id];return `${mv?`<li class="leg">${I(mv[0])}<span><b>${MODE[mv[0]]}</b>　${esc(mv[1])}</span></li>`:''}<li class="stop ${on?'done':''} ${now?'now':''}"><div class="stime num"><b>${tm.s}</b>${tm.e?`<span>${tm.e}</span>`:''}</div><div class="sbody">${now?'<span class="tag now">現在</span>':''}<h3>${esc(s.name)}</h3>${s.alert?`<div class="alert">${I('warn')}<span>${esc(s.alert)}</span></div>`:''}<p class="detail clamp" onclick="this.classList.toggle('clamp')">${esc(s.detail)}</p><div class="sact"><a class="btn ${now?'accent':'dark'} go" href="${esc(s.map)}" target="_blank" rel="noopener">導航${I('out')}</a><button class="btn ghost chk" aria-pressed="${on}" onclick="toggleStop('${s.id}')">${on?I('check')+'完成':I('circle')+'完成'}</button></div></div></li>`}).join('')}</ol>
  ${d.flight?`<div class="alert endnote">${I('warn')}<span>13:00 為預定起飛時間，非準點保證。請依台灣虎航與機場最新公告為準。</span></div>`:''}
- ${d.hotel?`<div class="section hotel"><h2>今晚住宿</h2><h3>Fairfield by Marriott Tochigi Utsunomiya</h3><p>栃木宇都宮萬楓酒店・平面停車場</p><a class="btn dark" href="${HOTEL_MAP}" target="_blank" rel="noopener">飯店導航${I('out')}</a></div>`:''}`}
+  ${d.hotel?hotelCard(HOTELS[d.hotel],'今晚住宿'):''}`}
 function toggleStop(id){state.done[id]=!state.done[id];save();const y=scrollY;renderRoute();scrollTo(0,y)}
 
 /* checklist */
