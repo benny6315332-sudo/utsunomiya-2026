@@ -129,7 +129,14 @@ h1,h2,h3{margin:0;letter-spacing:-.02em;text-wrap:balance}
 .dayprog{font-size:12px;color:var(--muted)}
 
 .rmap{margin:14px 0 4px}
-.rmap svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;font-family:var(--sans)}
+.rmap svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;font-family:var(--sans);border:1px solid #cad0c4;border-radius:4px;background:#f1f0e8}
+.rmap .mlabel{paint-order:stroke;stroke:#f1f0e8;stroke-width:3;stroke-linejoin:round}
+.hotel .stay-heading{display:flex;align-items:center;gap:9px}
+.hotel .stay-mark{display:block;flex:0 0 34px;width:34px;height:34px;padding:5px;border:1px solid #a3ad9e;border-radius:3px;color:#27352c;background:#f1f0e8}
+.mchip{display:inline-flex;align-items:center;gap:6px}
+.mchip::before{content:"";display:block;width:14px;border-top:2px solid currentColor}
+.mchip:nth-child(2)::before{border-top-style:dotted}
+.mchip:nth-child(3)::before{border-top-style:dashed}
 .rmap .mdate{font-family:var(--mono);font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
 .rmap figcaption{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:6px}
 .mchips{display:flex;gap:6px}
@@ -307,6 +314,14 @@ button.inner:active{opacity:.72;transform:scale(.98)}
  <symbol id="j-fuji" viewBox="0 0.80 16 16"><path fill="currentColor" d="M5.55 6.30Q5.83 5.04 6.00 3.60H10.00Q10.17 5.04 10.45 6.30L9.60 5.45L8.75 6.75L8.00 5.95L7.25 6.75L6.40 5.45Z"/><path fill="currentColor" d="M1.20 14.00Q4.12 11.90 5.36 7.10L6.40 6.25L7.25 7.55L8.00 6.75L8.75 7.55L9.60 6.25L10.64 7.10Q11.88 11.90 14.80 14.00Z"/></symbol>
  <symbol id="i-torii-f" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1.4 4.4Q12 6.9 22.6 4.4L21.3 7.7Q12 9 2.7 7.7ZM6.3 8.5h2.5l-.5 10.6H5.8ZM15.2 8.5h2.5l.5 10.6h-2.5ZM4.3 10.9h15.4v2.1H4.3ZM4.9 18.8h4.4a.9.9 0 0 1 0 1.8H4.9a.9.9 0 0 1 0-1.8ZM14.7 18.8h4.4a.9.9 0 0 1 0 1.8h-4.4a.9.9 0 0 1 0-1.8Z"/></symbol>
  <symbol id="i-fuji-f" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2.3 20Q7.7 16.6 9.2 7.6Q9.5 5.8 10.7 5.8h2.6q1.2 0 1.5 1.8Q16.3 16.6 21.7 20ZM9.4 10.2H14.6L14.5 12.2 13.6 11.3 12.6 12.7 12 11.6 11.4 12.7 10.4 11.3 9.5 12.2Z"/></symbol>
+ <symbol id="i-stay-nikko" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 12 4.5 21 12M5.4 10.2v9.3h13.2v-9.3M9.8 19.5v-5.4h4.4v5.4M10 9.8h4"/></g>
+  <path d="M3 12 12 4.5 21 12" fill="none" stroke="#ab4938" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+ </symbol>
+ <symbol id="i-stay-utsunomiya" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V6h14v14M3 20h18M10 20v-5h4v5M8 9h2m4 0h2M8 12h2m4 0h2"/></g>
+  <path d="M5 6h14" fill="none" stroke="#ab4938" stroke-width="1.55" stroke-linecap="round"/>
+ </symbol>
  <symbol id="i-lake" viewBox="0 0 24 24"><path d="m2.2 13.6 6-7.6 3.4 4.1 3.9-5.4 6.3 8.9M3 17q2.2-1 4.4 0t4.4 0 4.4 0 4.4 0M6 20q2-1 4 0t4 0 4 0"/></symbol>
 </svg>
 <div class="topline"></div>
@@ -372,10 +387,10 @@ const CHECKS=[
 {id:'c6',text:'12/17 當天查看宇都宮 → 成田機場導航交通時間'}];
 const CATS=['交通','住宿','飲食','門票','購物','其他'];
 const HOTELS={
- nikko:{name:'栃木日光萬楓酒店',night:'12/15 入住・12/16 退房',address:'日光市所野 1541-3',map:M('Fairfield by Marriott Tochigi Nikko 1541-3 Tokorono')},
- utsunomiya:{name:'栃木宇都宮萬楓酒店',night:'12/16 入住・12/17 退房',address:'宇都宮市新里町丙 260-1',map:M('Fairfield by Marriott Tochigi Utsunomiya 260-1 Nissatomachi')}
+ nikko:{icon:'stay-nikko',name:'栃木日光萬楓酒店',night:'12/15 入住・12/16 退房',address:'日光市所野 1541-3',map:M('Fairfield by Marriott Tochigi Nikko 1541-3 Tokorono')},
+ utsunomiya:{icon:'stay-utsunomiya',name:'栃木宇都宮萬楓酒店',night:'12/16 入住・12/17 退房',address:'宇都宮市新里町丙 260-1',map:M('Fairfield by Marriott Tochigi Utsunomiya 260-1 Nissatomachi')}
 };
-const hotelCard=(hotel,title)=>`<div class="section hotel"><h2>${title}</h2><h3>${hotel.name}</h3><p>${hotel.night}・${hotel.address}・免費停車</p><a class="btn dark" href="${hotel.map}" target="_blank" rel="noopener">飯店導航${I('out')}</a></div>`;
+const hotelCard=(hotel,title)=>`<div class="section hotel"><h2>${title}</h2><h3 class="stay-heading"><svg class="stay-mark" aria-hidden="true"><use href="#i-${hotel.icon}"/></svg>${hotel.name}</h3><p>${hotel.night}・${hotel.address}・免費停車</p><a class="btn dark" href="${hotel.map}" target="_blank" rel="noopener">飯店導航${I('out')}</a></div>`;
 /* how you get to each stop — shown as a connector above it */
 const MOVES={d5a:['car','新宿 → 日光　約 2 小時–2 小時 15 分'],d5c:['bus','2B 站牌搭巡遊巴士　8–10 分'],d5d:['car','前往日光市所野'],d5e:['car','同在日光市所野'],d6a:['car','日光萬楓 → 若山農場（依當天導航）'],d6c:['car','約 15 分'],d6d:['car','視當日安排'],d7a:['car','宇都宮 → 成田　約 2 小時（依當天導航）']};
 const DAYIMG={d5:'day1',d6:'day2',d7:'day3'};
@@ -428,7 +443,7 @@ function openDay(id){selectedDay=id;go('route')}
 
 /* schematic route map with landmark icons — not to scale. Layers: background → routes → landmarks → names and dates */
 const LM='img/landmarks.svg';
-const MAP={"vb":[340,280],"bg":"<path fill=\"#DFE2D9\" d=\"M0 104H44V150H76V196H104V280H0Z\"/>","pts":{"sj":{"x":130,"y":236,"icon":"shinjuku","name":"新宿","lx":148,"ly":241,"an":"start","sub":"12/15 出發"},"nk":{"x":60,"y":40,"icon":"torii","name":"日光","lx":78,"ly":45,"an":"start","sub":"12/15 住宿"},"ht":{"x":150,"y":98,"icon":"hotel","name":"宇都宮萬楓","lx":132,"ly":103,"an":"end","sub":"12/16 住宿"},"wf":{"x":222,"y":50,"icon":"bamboo","name":"若山農場","lx":240,"ly":55,"an":"start"},"oy":{"x":214,"y":140,"icon":"oya","name":"大谷","lx":232,"ly":145,"an":"start"},"uc":{"x":250,"y":112,"icon":"gyoza","name":"宇都宮市區","lx":268,"ly":117,"an":"start"},"nr":{"x":282,"y":226,"icon":"narita","name":"成田 T2","lx":282,"ly":256,"an":"middle","sub":"12/17 抵達"}},"legs":{"d5":["sj","nk"],"d6":["nk","wf","oy","uc","ht"],"d7":["ht","nr"]},"style":{"d5":{"c":"#202521","dash":""},"d6":{"c":"#4f6453","dash":"1 5"},"d7":{"c":"#202521","dash":"8 5"}},"dates":{"d5":[84,150,"end"],"d6":[176,64,"end"],"d7":[238,166,"start"]},"arrow":["sj","nk","d5"],"aria":"路線示意圖：12/15 新宿至日光並在日光住宿；12/16 從日光出發，遊若山農場、大谷與宇都宮，夜宿宇都宮；12/17 從宇都宮前往成田 T2。"};
+const MAP={"vb":[360,316],"bg":"<g fill=\"none\" stroke=\"#d6dbd0\" stroke-width=\"1\"><path d=\"M0 108c25 10 47 32 57 60s34 55 65 66M0 124c23 10 39 29 47 53s28 45 53 56M0 141c16 8 28 23 34 40s22 34 42 44M286 0c7 23 27 42 74 51M305 0c7 17 22 31 55 39M326 0c5 10 17 20 34 25\"/></g>","pts":{"sj":{"x":48,"y":266,"icon":"shinjuku","name":"新宿","lx":68,"ly":268,"an":"start","sub":"12/15 取車"},"nk":{"x":42,"y":108,"icon":"torii","name":"東照宮","lx":38,"ly":137,"an":"middle"},"n1":{"x":115,"y":51,"icon":"stay-nikko","name":"日光萬楓","lx":139,"ly":49,"an":"start","sub":"12/15 住宿","stay":true},"wf":{"x":260,"y":79,"icon":"bamboo","name":"若山農場","lx":279,"ly":83,"an":"start"},"oy":{"x":234,"y":151,"icon":"oya","name":"大谷","lx":254,"ly":155,"an":"start"},"uc":{"x":302,"y":196,"icon":"gyoza","name":"宇都宮市區","lx":313,"ly":222,"an":"middle"},"ht":{"x":173,"y":214,"icon":"stay-utsunomiya","name":"宇都宮萬楓","lx":149,"ly":212,"an":"end","sub":"12/16 住宿","stay":true},"nr":{"x":293,"y":279,"icon":"narita","name":"成田 T2","lx":272,"ly":284,"an":"end"}},"legs":{"d5":["sj","nk","n1"],"d6":["n1","wf","oy","uc","ht"],"d7":["ht","nr"]},"style":{"d5":{"c":"#27352c","dash":""},"d6":{"c":"#a14f35","dash":"1 5"},"d7":{"c":"#4f6453","dash":"8 5"}},"dates":{"d5":[63,194,"start"],"d6":[189,77,"middle"],"d7":[226,244,"middle"]},"arrow":["sj","nk","d5"],"aria":"三天自駕路線示意：12/15 新宿取車、東照宮、日光萬楓；12/16 日光出發，經若山農場、大谷與宇都宮，入住宇都宮萬楓；12/17 從宇都宮前往成田第二航廈。"};
 let mapFocus=null;
 function routeMap(active,where){
  const f=active||null,dim=id=>f&&f!==id,ids=DAYS.map(d=>d.id),P=MAP.pts,RR=17,S=30;
@@ -438,9 +453,11 @@ function routeMap(active,where){
  const [aa,ab,ad]=MAP.arrow,A=P[aa],B=P[ab],ang=Math.atan2(B.y-A.y,B.x-A.x)*180/Math.PI;
  const arrow=`<path d="M-5 -5 L3 0 L-5 5" fill="none" stroke="${dim(ad)?'#c9cdc4':MAP.style[ad].c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(${(A.x+B.x)/2} ${(A.y+B.y)/2}) rotate(${ang})"/>`;
  const used=f?new Set(MAP.legs[f]):null,on=k=>!used||used.has(k);
- const icons=Object.entries(P).map(([k,p])=>`<use href="${LM}#lm-${p.icon}" x="${p.x-S/2}" y="${p.y-S/2}" width="${S}" height="${S}" opacity="${on(k)?1:.28}"/>`).join('');
- const labels=Object.entries(P).map(([k,p])=>`<g opacity="${on(k)?1:.35}"><text x="${p.lx}" y="${p.ly}" text-anchor="${p.an}" font-size="13" font-weight="700" fill="#202521">${p.name}</text>${p.sub?`<text x="${p.lx}" y="${p.ly+15}" text-anchor="${p.an}" class="mdate" fill="#5c645e">${p.sub}</text>`:''}</g>`).join('');
- const dates=ids.map(id=>{const [x,y,an]=MAP.dates[id],d=DAYS.find(z=>z.id===id);return `<text x="${x}" y="${y}" text-anchor="${an}" class="mdate" fill="${dim(id)?'#b9beb5':MAP.style[id].c}">${d.md}</text>`}).join('');
+ const icons=Object.entries(P).map(([k,p])=>p.stay
+  ?`<g opacity="${on(k)?1:.28}" color="#27352c"><rect x="${p.x-17}" y="${p.y-17}" width="34" height="34" rx="6" fill="#f8f6ef" stroke="#718171" stroke-width="1.3"/><use href="#i-${p.icon}" x="${p.x-12}" y="${p.y-12}" width="24" height="24"/></g>`
+  :`<use href="${LM}#lm-${p.icon}" x="${p.x-S/2}" y="${p.y-S/2}" width="${S}" height="${S}" opacity="${on(k)?1:.28}"/>`).join('');
+ const labels=Object.entries(P).map(([k,p])=>`<g opacity="${on(k)?1:.35}"><text x="${p.lx}" y="${p.ly}" text-anchor="${p.an}" class="mlabel" font-size="13" font-weight="700" fill="#202521">${p.name}</text>${p.sub?`<text x="${p.lx}" y="${p.ly+15}" text-anchor="${p.an}" class="mdate mlabel" fill="#5c645e">${p.sub}</text>`:''}</g>`).join('');
+ const dates=ids.map(id=>{const [x,y,an]=MAP.dates[id],d=DAYS.find(z=>z.id===id);return `<text x="${x}" y="${y}" text-anchor="${an}" class="mdate mlabel" fill="${dim(id)?'#b9beb5':MAP.style[id].c}">${d.md}</text>`}).join('');
  const chips=`<div class="mchips" role="group" aria-label="只看某一天">${DAYS.map(d=>`<button type="button" class="mchip" aria-pressed="${f===d.id}" onclick="mapPick('${d.id}','${where}')">${d.md}</button>`).join('')}</div>`;
  return `<figure class="rmap" id="rmap-${where}"><svg viewBox="0 0 ${MAP.vb[0]} ${MAP.vb[1]}" role="img" aria-label="${MAP.aria}">${MAP.bg}${[...ids.filter(i=>i!==f),...ids.filter(i=>i===f)].map(line).join('')}${arrow}${icons}${labels}${dates}</svg><figcaption>${chips}<span class="rnote">示意圖，非實際比例</span></figcaption></figure>`}
 function mapPick(id,where){
