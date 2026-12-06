@@ -370,7 +370,7 @@ const DAYS=[
 {id:'d17',date:'2026-12-17',md:'12/17',wd:'四',tab:'接機還車',name:'成田接家人，新宿還車進箱根',area:'宇都宮 → 成田 → 新宿 → 強羅',desc:'今天有兩組旅客：上午先在 T2 送回高雄的成員，再到 T1 接家人。會合後一起開車到新宿，還完車才搭電車進箱根。',hotel:true,
  keys:['在成田 T1 南翼入境大廳會合','接到人後，一起開車去新宿','新宿還完車，才搭浪漫特快進箱根']},
 {id:'d18',date:'2026-12-18',md:'12/18',wd:'五',tab:'箱根環遊',name:'從火山到湖畔',area:'強羅 → 大涌谷 → 蘆之湖 → 強羅',desc:'行李留在旅館。登山纜車、空中纜車、海賊船一路接力，繞箱根一圈再回強羅。',hotel:true},
-{id:'d19',date:'2026-12-19',md:'12/19',wd:'六',tab:'返回東京',name:'離開強羅，回到東京',area:'強羅 → 箱根湯本 → 新宿',desc:'早餐、退房後下山，搭浪漫特快回新宿。下午保留高尾山延伸行程。'}];
+{id:'d19',date:'2026-12-19',md:'12/19',wd:'六',tab:'返回東京',name:'離開強羅，回到東京',area:'強羅 → 箱根湯本 → 新宿',desc:'早餐、退房後下山，搭浪漫特快回新宿。下午自由安排。'}];
 const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const HOTEL='季の湯 雪月花';
 const STOPS={
@@ -392,22 +392,20 @@ d19:[
 {id:'d19a',time:'上午',name:'雪月花早餐・退房',detail:'在旅館吃早餐、退房，帶行李到強羅站。',map:M(HOTEL)},
 {id:'d19b',time:'上午',name:'登山電車下山到箱根湯本',detail:'從強羅站搭箱根登山電車下山，在箱根湯本轉乘浪漫特快。',map:M('箱根湯本駅')},
 {id:'d19c',time:'中午前後',name:'浪漫特快返回新宿',detail:'搭小田急 Romancecar 返回新宿，車次待確認。',map:M('新宿駅')},
-{id:'d19d',time:'下午–晚上',name:'高尾山延伸行程（選配）',detail:'原有的延伸安排，依體力與天氣決定要不要去。鑽石富士的觀賞時刻與當日天候待確認。',map:M('高尾山'),
- extra:[['三井花園飯店神宮外苑 寄放行李','三井ガーデンホテル神宮外苑の杜プレミア'],['京王線前往高尾山口','高尾山口駅'],['高尾山・藥王院','高尾山薬王院'],['山頂看夕景','高尾山 山頂'],['下山・京王高尾山溫泉 極樂湯','京王高尾山温泉 極楽湯']]}]};
+{id:'d19d',time:'下午–晚上',name:'自由行程',detail:'高尾山已取消，下午的安排等家人決定。三井花園飯店神宮外苑可以先寄放行李。',map:M('三井ガーデンホテル神宮外苑の杜プレミア')}]};
 const CHECKS=[
 {id:'h1',text:'確認家人航班號（暫按 BR108）與成田抵達時間'},
 {id:'h2',text:'確認新宿還車分店、地址與預約時間'},
 {id:'h3',text:'預訂 12/17 新宿 → 箱根湯本浪漫特快指定席'},
 {id:'h4',text:'向雪月花確認最晚晚餐報到時間'},
 {id:'h5',text:'查 12/18 元箱根回強羅的交通與末班時間'},
-{id:'h6',text:'預訂 12/19 箱根湯本 → 新宿浪漫特快'},
-{id:'h7',text:'12/19 查高尾山日落、鑽石富士時刻與天氣'}];
+{id:'h6',text:'預訂 12/19 箱根湯本 → 新宿浪漫特快'}];
 const CATS=['交通','住宿','飲食','門票','購物','其他'];
 const HOTEL_MAP=M(HOTEL);
 /* how you get to each stop — shown as a connector above it */
 const MOVES={d17b:['car','宇都宮 → 成田 T2　約 2 小時（依當天導航）'],d17c:['car','T2 → T1 南翼　機場內移動'],d17d:['car','成田 → 新宿　載家人與行李'],d17f:['walk','帶行李到小田急新宿站'],d17g:['train','箱根湯本 → 強羅　箱根登山電車'],
  d18a:['ropeway','強羅 → 早雲山　箱根登山纜車'],d18b:['ropeway','早雲山 → 大涌谷　箱根空中纜車'],d18c:['ropeway','大涌谷 → 桃源台　空中纜車，再步行到碼頭'],d18d:['ship','桃源台 → 元箱根港　蘆之湖海賊船'],d18e:['bus','元箱根 → 強羅　交通方式待確認'],
- d19b:['train','強羅 → 箱根湯本　箱根登山電車'],d19c:['train','箱根湯本 → 新宿　浪漫特快'],d19d:['train','新宿 → 高尾山口　京王線']};
+ d19b:['train','強羅 → 箱根湯本　箱根登山電車'],d19c:['train','箱根湯本 → 新宿　浪漫特快']};
 const DAYIMG={d17:'d17',d18:'d18',d19:'d19'};
 const DAYPOS={d17:'50% 40%',d18:'40% 50%',d19:'50% 72%',cover:'50% 50%'};
 const DAYVID={d18:'img/d18.mp4'};
@@ -462,7 +460,7 @@ function openDay(id){selectedDay=id;go('route')}
 
 /* schematic route map with landmark icons — not to scale. Layers: background → routes → landmarks → names and dates */
 const LM='../img/landmarks.svg';
-const MAP={"vb": [340, 276], "bg": "<path fill=\"#DCE2DF\" d=\"M0 156C24 158 40 172 44 190C48 206 36 214 42 228C50 244 62 252 64 264L66 276H0Z\"/>", "pts": {"nr": {"x": 292, "y": 58, "icon": "narita", "name": "成田", "lx": 292, "ly": 88, "an": "middle", "sub": "T1 接家人"}, "sj": {"x": 206, "y": 122, "icon": "shinjuku", "name": "新宿", "lx": 224, "ly": 127, "an": "start", "sub": "還車"}, "tk": {"x": 136, "y": 94, "icon": "takao", "name": "高尾山", "lx": 136, "ly": 72, "an": "middle"}, "yu": {"x": 168, "y": 206, "icon": "yumoto", "name": "箱根湯本", "lx": 186, "ly": 211, "an": "start"}, "gr": {"x": 100, "y": 192, "icon": "gora", "name": "強羅", "lx": 82, "ly": 197, "an": "end"}, "ow": {"x": 52, "y": 140, "icon": "owakudani", "name": "大涌谷", "lx": 52, "ly": 118, "an": "middle"}, "mh": {"x": 82, "y": 244, "icon": "motohakone", "name": "元箱根", "lx": 100, "ly": 249, "an": "start", "sub": "蘆之湖"}}, "legs": {"d17": ["nr", "sj", "yu", "gr"], "d18": ["gr", "ow", "mh", "gr"], "d19": ["gr", "yu", "sj", "tk"]}, "style": {"d17": {"c": "#202521", "dash": ""}, "d18": {"c": "#3f5f78", "dash": "1 5"}, "d19": {"c": "#202521", "dash": "8 5"}}, "dates": {"d17": [240, 76, "end"], "d18": [36, 200, "end"], "d19": [168, 128, "middle"]}, "arrow": ["nr", "sj", "d17"], "aria": "路線示意圖：12/17 從成田開車到新宿還車，再搭電車到箱根強羅；12/18 強羅、大涌谷、蘆之湖元箱根一圈；12/19 從強羅經箱根湯本回新宿，可延伸到高尾山"};
+const MAP={"vb": [340, 276], "bg": "<path fill=\"#DCE2DF\" d=\"M0 156C24 158 40 172 44 190C48 206 36 214 42 228C50 244 62 252 64 264L66 276H0Z\"/>", "pts": {"nr": {"x": 292, "y": 58, "icon": "narita", "name": "成田", "lx": 292, "ly": 88, "an": "middle", "sub": "T1 接家人"}, "sj": {"x": 206, "y": 122, "icon": "shinjuku", "name": "新宿", "lx": 224, "ly": 127, "an": "start", "sub": "還車"}, "yu": {"x": 168, "y": 206, "icon": "yumoto", "name": "箱根湯本", "lx": 186, "ly": 211, "an": "start"}, "gr": {"x": 100, "y": 192, "icon": "gora", "name": "強羅", "lx": 82, "ly": 197, "an": "end"}, "ow": {"x": 52, "y": 140, "icon": "owakudani", "name": "大涌谷", "lx": 52, "ly": 118, "an": "middle"}, "mh": {"x": 82, "y": 244, "icon": "motohakone", "name": "元箱根", "lx": 100, "ly": 249, "an": "start", "sub": "蘆之湖"}}, "legs": {"d17": ["nr", "sj", "yu", "gr"], "d18": ["gr", "ow", "mh", "gr"], "d19": ["gr", "yu", "sj"]}, "style": {"d17": {"c": "#202521", "dash": ""}, "d18": {"c": "#3f5f78", "dash": "1 5"}, "d19": {"c": "#202521", "dash": "8 5"}}, "dates": {"d17": [240, 76, "end"], "d18": [36, 200, "end"], "d19": [168, 128, "middle"]}, "arrow": ["nr", "sj", "d17"], "aria": "路線示意圖：12/17 從成田開車到新宿還車，再搭電車到箱根強羅；12/18 強羅、大涌谷、蘆之湖元箱根一圈；12/19 從強羅經箱根湯本回新宿"};
 let mapFocus=null;
 function routeMap(active,where){
  const f=active||null,dim=id=>f&&f!==id,ids=DAYS.map(d=>d.id),P=MAP.pts,RR=17,S=30;
