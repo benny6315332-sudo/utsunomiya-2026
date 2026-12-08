@@ -578,6 +578,50 @@ async function importJSON(ev){const f=ev.target.files?.[0];if(!f)return;try{cons
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){const p=location.hash.slice(1)||'today';if(p==='today'||p==='route'){const y=scrollY;render(p);scrollTo(0,y)}}});
+/* local edit mode: changes are stored only on this phone (inside state, so backups include them) */
+const ORIG_STOPS=JSON.parse(JSON.stringify(STOPS));
+let editMode=false;
+function applyEdits(){
+ state.edits=state.edits||{};state.added=state.added||{};state.hidden=state.hidden||{};
+ for(const day of Object.keys(ORIG_STOPS)){
+  const mg=s=>{const x=Object.assign(JSON.parse(JSON.stringify(s)),state.edits[s.id]||{});if(x.mapq){x.map=M(x.mapq);delete x.addr}return x};
+  let list=ORIG_STOPS[day].filter(s=>!state.hidden[s.id]).map(mg);
+  for(const a of (state.added[day]||[])){if(state.hidden[a.id])continue;const st=times(a.time).start;let at=list.length;
+   if(times(a.time).s){for(let i=list.length-1;i>=0;i--){if(times(list[i].time).s&&times(list[i].time).start<=st){at=i+1;break}if(i===0)at=0}}
+   list.splice(at,0,mg(a))}
+  STOPS[day].length=0;STOPS[day].push(...list)}}
+applyEdits();
+const _baseRenderRoute=renderRoute;
+renderRoute=function(){if(editMode)return renderEditor();_baseRenderRoute();
+ const pg=document.getElementById('page-route'),tabs=pg.querySelector('.tabs');
+ const n=Object.keys(state.edits||{}).length+Object.values(state.added||{}).reduce((a,l)=>a+l.length,0)+Object.keys(state.hidden||{}).length;
+ const bar=document.createElement('div');bar.className='editbar';
+ bar.innerHTML=`<button class="btn ghost" onclick="editMode=true;renderRoute();scrollTo(0,0)">✎ 編輯這天行程</button>${n?'<span>已在這支手機修改過</span>':''}`;
+ tabs?tabs.after(bar):pg.prepend(bar)};
+function edField(id,k,v){const isNew=Object.values(state.added).some(l=>l.some(a=>a.id===id));
+ if(isNew){for(const l of Object.values(state.added))for(const a of l)if(a.id===id)a[k]=v}
+ else{state.edits[id]=state.edits[id]||{};state.edits[id][k]=v}
+ save();applyEdits()}
+function edReset(id){delete state.edits[id];save();applyEdits();renderEditorKeep()}
+function edDelete(id){if(!confirm('從這支手機的行程移除這一站？之後可以按「全部還原」找回來。'))return;
+ let isNew=false;for(const d of Object.keys(state.added)){const l=state.added[d];const k=l.findIndex(a=>a.id===id);if(k>-1){l.splice(k,1);isNew=true}}
+ if(!isNew)state.hidden[id]=true;delete state.edits[id];save();applyEdits();renderEditorKeep()}
+function edAdd(){const d=selectedDay;state.added[d]=state.added[d]||[];
+ state.added[d].push({id:'u'+Date.now().toString(36),time:'',name:'新的一站',detail:'',map:''});save();applyEdits();renderEditor();setTimeout(()=>scrollTo(0,document.body.scrollHeight),50)}
+function edResetDay(){if(!confirm('把這一天改回網站原本的行程？這支手機上這天的修改都會清掉。'))return;
+ const d=selectedDay;for(const s of ORIG_STOPS[d]){delete state.edits[s.id];delete state.hidden[s.id]}
+ for(const a of (state.added[d]||[]))delete state.edits[a.id];delete state.added[d];save();applyEdits();renderEditor()}
+function renderEditorKeep(){const y=scrollY;renderEditor();scrollTo(0,y)}
+function renderEditor(){const d=DAYS.find(x=>x.id===selectedDay)||DAYS[0],st=STOPS[d.id];
+ const orig=Object.fromEntries(ORIG_STOPS[d.id].map(s=>[s.id,s]));
+ document.getElementById('page-route').innerHTML=`<div class="pagehead"><h1>編輯 ${d.md}<span class="dot">.</span></h1><p>改的內容只存在這支手機，朋友和房東看到的網站不會變。改完會自動儲存。</p></div>
+ <div class="edlist">${st.map(s=>`<div class="form edcard"><div class="grid2"><label class="fl">時間<input class="field num" value="${esc(s.time)}" placeholder="例：19:45 或 19:45–21:00" onchange="edField('${s.id}','time',this.value)"></label><label class="fl">地點／標題<input class="field" value="${esc(s.name)}" onchange="edField('${s.id}','name',this.value)"></label></div>
+ <label class="fl">說明<textarea class="field" rows="3" onchange="edField('${s.id}','detail',this.value)">${esc(s.detail||'')}</textarea></label>
+ <label class="fl">導航搜尋（店名或地址）<input class="field" value="${esc(s.mapq||'')}" placeholder="留空就用原本的導航" onchange="edField('${s.id}','mapq',this.value.trim())"></label>
+ <div class="btnrow">${orig[s.id]&&state.edits[s.id]?`<button class="btn ghost" onclick="edReset('${s.id}')">還原這站</button>`:''}<button class="btn danger" onclick="edDelete('${s.id}')">移除</button></div></div>`).join('')}</div>
+ <button class="btn ghost block" onclick="edAdd()">＋ 新增一站</button>
+ <div class="btnrow" style="margin-top:14px"><button class="btn ghost" onclick="edResetDay()">這天全部還原</button><button class="btn dark" onclick="editMode=false;renderRoute();scrollTo(0,0)">完成</button></div>`}
+(()=>{const c=document.createElement('style');c.textContent=`.editbar{display:flex;align-items:center;gap:10px;margin:12px 0 4px;flex-wrap:wrap}.editbar span{font-size:12px;opacity:.6}.edcard{margin:0 0 12px}.edcard .grid2{grid-template-columns:6.5em 1fr}.edcard .btnrow{justify-content:flex-end}`;document.head.append(c)})();
 go(location.hash.slice(1)||'today');
 </script>
 </body>
