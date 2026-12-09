@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KYOTO CITY GUIDE｜京都選物與咖啡散步</title>
+<meta name="description" content="京都 57 間選物店與 30 間咖啡茶屋清單，一鍵開啟 Google Maps。">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EFE6; --paper-2:#EAE5D9; --ink:#1B1A17; --ink-2:#55524B; --rule:#CFC8B8;
+  --red:#B93A2B; --green:#2E4A3B; --accent:var(--red);
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --sans:"Inter","Noto Sans TC","PingFang TC","Hiragino Sans",system-ui,sans-serif;
+}
+body[data-tab="cafe"]{--accent:var(--green)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;
+  font-feature-settings:"palt" 0;line-break:strict;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+
+/* masthead */
+header.mast{padding-top:calc(28px + env(safe-area-inset-top));padding-bottom:22px}
+@media (max-width:520px){.mast .rule-top span:first-child{max-width:55%}}
+.mast .rule-top{border-top:4px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:12px;
+  font:700 11px/1.4 var(--sans);letter-spacing:.14em;color:var(--red)}
+.mast h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,7.2vw,52px);line-height:1.15;margin:14px 0 12px;letter-spacing:.01em}
+.mast h1 .en{display:block;font-family:"Inter",var(--sans);font-weight:800;letter-spacing:-.01em}
+.mast h1 .zh{display:block;font-size:.62em;margin-top:6px}
+.mast p.lede{color:var(--ink-2);max-width:40em;text-wrap:pretty}
+.mast .rule-bot{border-bottom:2px solid var(--ink);margin-top:20px}
+.stats{display:flex;gap:28px;margin-top:18px}
+.stats b{display:block;font:800 30px/1 "Inter",var(--sans)}
+.stats span{font-size:12px;color:var(--ink-2);letter-spacing:.06em}
+
+/* sticky controls */
+.controls{position:sticky;top:0;z-index:5;background:rgba(243,239,230,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);padding:12px 0 10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--paper-2);border:1px solid var(--rule);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;font:700 14px/1 var(--sans);padding:11px 8px;border-radius:999px;color:var(--ink-2);cursor:pointer;letter-spacing:.04em}
+.seg button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.seg button small{font-family:"Inter";font-weight:700;opacity:.65;margin-left:4px}
+.row2{display:flex;gap:8px;margin-top:10px}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:0 12px}
+.search input{flex:1;border:0;outline:0;background:none;font:16px/1 var(--sans);padding:10px 0;color:var(--ink)}
+.fav-toggle{border:1px solid var(--rule);background:#fff;border-radius:10px;padding:0 12px;font:700 13px var(--sans);color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.fav-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--rule);background:transparent;border-radius:999px;padding:6px 12px;font:500 13px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip i{font-style:normal;font-family:"Inter";font-weight:700;opacity:.6;margin-left:4px}
+
+/* section bar */
+.bar{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:12px 16px;margin-top:22px;font:800 14px/1.4 "Inter",var(--sans);letter-spacing:.06em}
+.bar .n{color:#E9C46A;font-size:12px;white-space:nowrap}
+.intro{color:var(--ink-2);font-size:14px;margin:12px 0 4px;text-wrap:pretty}
+
+/* list */
+ol.list{list-style:none;border-top:2px solid var(--ink);margin-top:14px}
+.item{display:grid;grid-template-columns:38px 1fr auto;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:start}
+.no{font:600 15px/1.5 var(--serif);color:var(--accent);padding-top:1px}
+.name{font-weight:700;font-size:16px;line-height:1.45}
+.area{font-size:13px;color:var(--ink-2);margin-top:1px}
+.note{grid-column:2/4;font-size:14px;color:#33312C;margin-top:4px;text-wrap:pretty}
+.acts{grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.map{display:flex;align-items:center;justify-content:center;gap:3px;background:var(--accent);color:#fff;text-decoration:none;
+  font:800 12px/1 "Inter",var(--sans);letter-spacing:.08em;padding:9px 10px;border-radius:3px;min-width:64px;white-space:nowrap}
+.map:active{opacity:.8}
+.star{border:1px solid var(--rule);background:#fff;border-radius:3px;padding:7px 0;font-size:14px;line-height:1;cursor:pointer;color:var(--ink-2)}
+.star[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.item.is-fav .name::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:8px;vertical-align:middle}
+.empty{padding:48px 0;text-align:center;color:var(--ink-2)}
+
+@media (min-width:720px){
+  .item{grid-template-columns:44px 230px 1fr auto;gap:0 20px;align-items:center}
+  .note{grid-column:auto;margin:0}
+  .acts{grid-column:auto;grid-row:auto;flex-direction:row}
+  .star{padding:9px 10px}
+}
+
+footer{padding:36px 0 calc(40px + env(safe-area-inset-bottom));font-size:12px;color:var(--ink-2);letter-spacing:.04em}
+footer .r{border-top:1px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body data-tab="shop">
+
+<header class="mast wrap">
+  <div class="rule-top"><span>CITY BOY WALKING &amp; SHOPPING ISSUE</span><span>KYOTO, JAPAN • 87 SPOTS</span></div>
+  <h1><span class="en">KYOTO CITY GUIDE</span><span class="zh">京都選物與咖啡散步</span></h1>
+  <p class="lede">穿梭於町家老屋與現代建築之間——精選 57 間日系選貨、職人丹寧、香氛銀飾店鋪，以及 30 間自家烘焙咖啡與茶屋清單。點 MAP 直接開 Google Maps；點 ☆ 收藏想去的店，會記在這支手機上。</p>
+  <div class="stats">
+    <div><b>57</b><span>SHOPS 逛店</span></div>
+    <div><b>30</b><span>COFFEE &amp; TEA 咖啡茶屋</span></div>
+    <div><b id="favCount">0</b><span>SAVED 已收藏</span></div>
+  </div>
+  <div class="rule-bot"></div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="seg" role="tablist">
+      <button role="tab" data-tab="shop" aria-selected="true">逛店清單<small>57</small></button>
+      <button role="tab" data-tab="cafe" aria-selected="false">咖啡與茶屋<small>30</small></button>
+    </div>
+    <div class="row2">
+      <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="搜尋店名、區域、品牌…" autocomplete="off"></label>
+      <button class="fav-toggle" id="favOnly" aria-pressed="false">★ 收藏</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="bar"><span id="barTitle"></span><span class="n" id="barCount"></span></div>
+  <p class="intro" id="intro"></p>
+  <ol class="list" id="list"></ol>
+</main>
+
+<footer class="wrap"><div class="r"><span>KYOTO CITY GUIDE • SHOPPING &amp; COFFEE WALK</span><span>地圖連結皆為 Google Maps 搜尋，出發前請再確認營業時間</span></div></footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var TABS={
+    shop:{data:SHOPS,title:"PART 01 / SHOPPING & SELECT SHOPS",intro:"從中京區、三条河原町、新風館（ShinPuhKan）到祇園巷弄，網羅日系經典選貨、機能戶外、岡山丹寧、北歐銀飾與京都百年香鋪。"},
+    cafe:{data:CAFES,title:"PART 02 / COFFEE ROASTERS & TEA HOUSES",intro:"逛累了就鑽進町家老屋或鴨川畔歇腳——精選 30 間自家烘焙咖啡、宇治抹茶專門店與復古喫茶店。"}
+  };
+  var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+             set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  var favs=store.get("kyoto-favs")||{};
+  var state={tab:"shop",q:"",area:"全部",favOnly:false};
+  var $=function(s){return document.querySelector(s)};
+
+  function district(a){var m=a.match(/^(中京區|下京區|東山區|左京區|上京區|北區|嵐山)/);return m?m[1]:"其他"}
+  function key(t,i){return t+":"+i}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  function renderChips(){
+    var d=TABS[state.tab].data,count={};
+    d.forEach(function(r){var k=district(r[1]);count[k]=(count[k]||0)+1});
+    var order=["中京區","下京區","東山區","左京區","上京區","北區","嵐山","其他"].filter(function(k){return count[k]});
+    $("#chips").innerHTML=["全部"].concat(order).map(function(k){
+      return '<button class="chip" data-area="'+k+'" aria-pressed="'+(state.area===k)+'">'+k+'<i>'+(k==="全部"?d.length:count[k])+'</i></button>';
+    }).join("");
+  }
+  function render(){
+    var t=TABS[state.tab],q=state.q.trim().toLowerCase(),n=0;
+    var html=t.data.map(function(r,i){
+      var k=key(state.tab,i),fav=!!favs[k];
+      if(state.area!=="全部"&&district(r[1])!==state.area)return"";
+      if(state.favOnly&&!fav)return"";
+      if(q&&(r[0]+" "+r[1]+" "+r[2]).toLowerCase().indexOf(q)<0)return"";
+      n++;
+      return '<li class="item'+(fav?' is-fav':'')+'"><span class="no">'+String(i+1).padStart(2,"0")+'</span>'+
+        '<div><div class="name">'+esc(r[0])+'</div><div class="area">'+esc(r[1])+'</div></div>'+
+        '<p class="note">'+esc(r[2])+'</p>'+
+        '<div class="acts"><a class="map" href="https://www.google.com/maps/search/?api=1&query='+r[3]+'" target="_blank" rel="noopener">MAP ↗</a>'+
+        '<button class="star" data-k="'+k+'" aria-pressed="'+fav+'" aria-label="收藏 '+esc(r[0])+'">'+(fav?"★":"☆")+'</button></div></li>';
+    }).join("");
+    $("#list").innerHTML=html||'<li class="empty">沒有符合的店家</li>';
+    $("#barTitle").textContent=t.title;
+    $("#barCount").textContent=n+" / "+t.data.length+" SPOTS";
+    $("#intro").textContent=t.intro;
+    $("#favCount").textContent=Object.keys(favs).length;
+  }
+
+  document.querySelectorAll(".seg button").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.tab=b.dataset.tab;state.area="全部";document.body.dataset.tab=state.tab;
+      document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
+      renderChips();render();
+    });
+  });
+  $("#chips").addEventListener("click",function(e){var c=e.target.closest(".chip");if(!c)return;state.area=c.dataset.area;renderChips();render()});
+  $("#q").addEventListener("input",function(e){state.q=e.target.value;render()});
+  $("#favOnly").addEventListener("click",function(){state.favOnly=!state.favOnly;this.setAttribute("aria-pressed",state.favOnly);render()});
+  $("#list").addEventListener("click",function(e){
+    var s=e.target.closest(".star");if(!s)return;
+    var k=s.dataset.k;if(favs[k])delete favs[k];else favs[k]=1;store.set("kyoto-favs",favs);render();
+  });
+  renderChips();render();
+})();
+</script>
+</body>
+</html>
