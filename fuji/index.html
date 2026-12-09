@@ -425,6 +425,7 @@ d11:[
 d12:[
 {id:'d12a',time:'07:00',name:'BR108 高雄 → 東京成田',who:['好友團'],detail:'11:25 抵達成田 T1，入境、領行李約 1 小時。',map:M('成田国際空港 第1ターミナル')},
 {id:'d12a2',time:'12:30',name:'成田 → 新宿 → 中野新橋',who:['好友團'],detail:'N’EX 約 1.5 小時，車上吃便當當午餐；14:15 到新宿後轉丸之內線到中野新橋。'},
+{id:'d12p',time:'13:30',name:'Phiten 銀座店',who:['已在東京的人'],notes:['10:30–18:30 營業，晚上來不及，只能在會合前去。'],detail:'13:30–14:15。日本磁力項圈、肌貼、護具品牌，跑者常買賽前賽後的恢復用品；可免稅，店員能用中文或英文溝通。從東銀座站出口左轉就到。逛完從銀座站搭丸之內線回中野新橋（中野坂上轉車），約 35 分鐘。',map:M('ファイテンショップ 銀座店')},
 {id:'d12b',time:'15:00',name:'全員會合',who:['全員'],detail:'在 Tany’s House 會合，先問能不能寄放行李。',copy:HOTELS.nk.addr,map:M(HOTELS.nk.q)},
 {id:'d12c',time:'16:00',name:'入住 Tany’s House',who:['全員'],detail:'中野新橋站步行約 7 分。12/15 10:00 退房。',copy:HOTELS.nk.addr,map:M(HOTELS.nk.q)},
 {id:'d12d',time:'17:00',name:'Alpen TOKYO 買賽事裝備',who:['全員'],detail:'17:00–18:20。新宿東口十字路口旁、有大型戶外螢幕的整棟大樓，地下 2 樓到地上 8 樓都是運動與戶外用品；跑步區在 1 樓。',copy:'東京都新宿区新宿 3-23-7 ユニカビル',map:M('Alpen TOKYO 新宿')},
@@ -459,7 +460,8 @@ d14:[
 {id:'d14l',time:'15:10',name:'明治神宮',who:['全員'],alert:'12 月 16:00 關門，以參拜、拍鳥居為主。',detail:'15:10–15:55。',map:M('明治神宮')},
 {id:'d14m',time:'16:30',name:'澀谷 PARCO：寶可夢中心・Nintendo TOKYO・PAMM',who:['全員'],detail:'16:30–17:30。寶可夢中心、Nintendo TOKYO 在 6 樓；家居服品牌 PAMM 在 4 樓，可免稅。',copy:'東京都渋谷区宇田川町 15-1 渋谷PARCO',map:M('渋谷PARCO')},
 {id:'d14n',time:'17:30',name:'忠犬八公・澀谷十字路口',who:['全員'],detail:'17:30–18:00。',map:M('忠犬ハチ公像')},
-{id:'d14o',time:'18:00',name:'自由逛街・吃點心',who:['全員'],detail:'18:00–19:10。MIYASHITA PARK、澀谷 Scramble Square。晚餐比較晚，可以先吃點東西墊胃。',map:M('MIYASHITA PARK')},
+{id:'d14o2',time:'18:00',name:'Phiten 澀谷東口店',who:['全員'],notes:['19:00 關門，18:00 準時過去。'],detail:'18:00–18:40。日本磁力項圈、肌貼、護具品牌，跑完 17K 隔天可以逛恢復用品；可免稅，店內併設疲勞恢復區。在澀谷站東口，離 SHIBUYA SKY 很近。',map:M('ファイテンショップ 渋谷東口店')},
+{id:'d14o',time:'18:40',name:'自由逛街・吃點心',who:['全員'],detail:'18:40–19:10。澀谷 Scramble Square 低樓層逛街，SHIBUYA SKY 就在同一棟樓頂。晚餐比較晚，可以先吃點東西墊胃。',map:M('渋谷スクランブルスクエア')},
 {id:'d14p',time:'19:20',name:'SHIBUYA SKY 夜景',who:['全員'],notes:['指定時段門票請提前購買；行李箱、三腳架、自拍棒不能帶上頂樓，其他物品寄放 46 樓置物櫃。'],detail:'19:20–20:15。',map:M('SHIBUYA SKY')},
 {id:'d14q',time:'20:30',name:'魚真 渋谷店',who:['全員'],detail:'20:30–22:00（已訂位）。海鮮居酒屋，名物「のっけ寿司」鋪滿海膽、蟹肉、鮭魚卵；有附喝到飽套餐。',map:M('魚真 渋谷店')},
 {id:'d14r',time:'22:00',name:'澀谷十字路口夜拍',who:['全員'],detail:'22:00–22:30。',map:M('渋谷スクランブル交差点')},
@@ -478,7 +480,7 @@ const CONFLICTS=[['賽事當天規則（KNT 套裝 F 方案）',['04:30 新宿�
 const FLIGHTS=[['OUTBOUND・好友團・12/12（六）','KHH','NRT T1','BR108　07:00 → 11:25','長榮航空・高雄小港 → 東京成田。先遣組 12/11 去程航班待補。'],['INBOUND・全員・12/15（二）','NRT T1','KHH','BR107　12:45 → 15:40','長榮航空・東京成田 → 高雄小港。航班時刻依提供資料，待核對訂位。']];
 const CATS=['交通','住宿','飲食','門票','購物','其他'];
 const HOTEL_MAP=M(HOTEL);
-const MOVES={d12d:['train','丸之內線　中野新橋 → 新宿三丁目　約 20 分'],d12h:['walk','Alpen TOKYO → Hands 新宿店　約 10 分'],d12f:['train','新宿 → 中野新橋　丸之內線約 20 分'],d13b3:['bus','新宿西口 → 河口湖　賽事專車 約 2 小時'],d13e:['car','河口湖 → 忍野八海　自駕'],d13f:['car','忍野八海 → 御殿場'],d13h:['car','御殿場 → 中野　約 2 小時'],d15b:['train','中野新橋 → 新宿'],d15c:['train','新宿 → 成田　N’EX 或 Skyliner'],d14b:['car','中野 → 狛江・多摩川　約 40 分'],d14e:['car','祖師ヶ谷大蔵 → 中野　約 30 分'],d14g:['train','丸之內線　中野坂上 → 四谷三丁目'],d14h:['train','丸之內線　四谷三丁目 → 御茶ノ水，步行約 12 分到神保町'],d14i:['walk','さぼうる2 → CAHLUMN　約 10 分'],d14j:['train','千代田線　新御茶ノ水 → 大手町'],d14l:['train','千代田線　二重橋前 → 明治神宮前'],d14m:['walk','明治神宮 → Cat Street → 澀谷'],d14q:['walk','SHIBUYA SKY → 魚真　約 10 分']};
+const MOVES={d14o2:['walk','忠犬八公 → 澀谷東口　約 5 分'],d12d:['train','丸之內線　中野新橋 → 新宿三丁目　約 20 分'],d12h:['walk','Alpen TOKYO → Hands 新宿店　約 10 分'],d12f:['train','新宿 → 中野新橋　丸之內線約 20 分'],d13b3:['bus','新宿西口 → 河口湖　賽事專車 約 2 小時'],d13e:['car','河口湖 → 忍野八海　自駕'],d13f:['car','忍野八海 → 御殿場'],d13h:['car','御殿場 → 中野　約 2 小時'],d15b:['train','中野新橋 → 新宿'],d15c:['train','新宿 → 成田　N’EX 或 Skyliner'],d14b:['car','中野 → 狛江・多摩川　約 40 分'],d14e:['car','祖師ヶ谷大蔵 → 中野　約 30 分'],d14g:['train','丸之內線　中野坂上 → 四谷三丁目'],d14h:['train','丸之內線　四谷三丁目 → 御茶ノ水，步行約 12 分到神保町'],d14i:['walk','さぼうる2 → CAHLUMN　約 10 分'],d14j:['train','千代田線　新御茶ノ水 → 大手町'],d14l:['train','千代田線　二重橋前 → 明治神宮前'],d14m:['walk','明治神宮 → Cat Street → 澀谷'],d14q:['walk','SHIBUYA SKY → 魚真　約 10 分']};
 const DAYIMG={},DAYPOS={},DAYVID={};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const img=(n,cls,alt,eager)=>`<img class="${cls}" src="img/${n}-s.jpg" srcset="img/${n}-s.jpg 720w, img/${n}.jpg 1200w" sizes="(min-width:860px) 760px, 100vw" style="object-position:${DAYPOS[n]||'50% 50%'}" width="1200" height="800" alt="${alt}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
