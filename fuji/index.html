@@ -401,7 +401,7 @@ button.inner:active{opacity:.72;transform:scale(.98)}
 const KEY='fuji-2026-v1', OLDKEY='fuji-2026-legacy';
 const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const HOTELS={
- as:{k:'BASE 01・12/11–12/12・先遣組',name:'NO SERVICE HOTEL asakusa',note:'淺草・隅田川畔・1 晚・無電梯・10:00 前退房',addr:'東京都台東区浅草 1-8-4',q:'NO SERVICE HOTEL asakusa'},
+ as:{k:'BASE 01・12/11–12/12・先遣組',name:'NO SERVICE HOTEL（1 樓是 LUCENT COFFEE）',note:'台東區寿・田原町站最近・1 晚・10:00 前退房',addr:'東京都台東区寿 1-17-12 レモンビル 3F・4F',q:'No Service Hotel 東京都台東区寿1-17-12'},
  nk:{k:'BASE 02・12/12–12/15・全員 3 晚',name:'Tany’s House Stay&HOTEL TOKYO-NAKANO-YAYOICHO',note:'中野新橋站步行約 7 分・IN 12/12 16:00／OUT 12/15 10:00',addr:'〒164-0013 東京都中野区弥生町 1-54-16',q:"Tany's House Stay HOTEL TOKYO-NAKANO-YAYOICHO"}};
 const HOTEL=HOTELS.nk.q;
 const DAYS=[
@@ -420,7 +420,7 @@ const DAYS=[
  keys:['改搭更早 N’EX 或評估 Skyliner 轉乘，目標 10:15–10:30 前到成田櫃檯；原 10:57 抵達至 12:45 起飛只剩 1 小時 48 分。','住宿最晚 10:00 退房，但要依更早的機場列車提前離開。']}];
 const STOPS={
 d11:[
-{id:'d11a',time:'15:00–23:00',name:'NO SERVICE HOTEL asakusa・入住',who:['先遣組'],detail:'全無人智慧電子鎖；出發前完成線上登記，入住前 1–2 天索取大門與房門密碼。無電梯、10:00 前退房。',notes:['門鎖密碼詢問範本：Hello, our reservation number is [編號]. We plan to arrive around [時間]. Could you please send us the door lock code in advance?'],copy:HOTELS.as.addr,map:M(HOTELS.as.q)},
+{id:'d11a',time:'15:00–23:00',name:'NO SERVICE HOTEL・入住',who:['先遣組'],detail:'就是 1 樓 LUCENT COFFEE 那棟（レモンビル），房間在 3・4 樓；最近的車站是銀座線田原町站。全無人智慧電子鎖，出發前完成線上登記，入住前 1–2 天索取大門與房門密碼。10:00 前退房；隔天早上可以在樓下 LUCENT COFFEE 吃早餐。',notes:['門鎖密碼詢問範本：Hello, our reservation number is [編號]. We plan to arrive around [時間]. Could you please send us the door lock code in advance?'],copy:HOTELS.as.addr,map:M(HOTELS.as.q)},
 {id:'d11b',time:'傍晚',name:'隅田川與淺草散步',who:['先遣組'],detail:'沿隅田川河岸散步，之後去吃生日晚餐。沒有明確地標，詳細位置請在 Google Maps 核對。',map:M('隅田川 淺草')},
 {id:'d11c',time:'晚餐',name:'生日晚餐・BONDSHOUSE',who:['先遣組'],detail:'兩國站附近的義式小館，主打自家製鹽麴料理與手工義大利麵。',notes:['12/11（五）營業 17:30–23:00，最後點餐 22:30；週三公休。預算約 ¥2,500–¥7,000／人，以店家確認為準。','訂位網站有「附訊息的甜點盤」，訂位時記得備註生日。'],map:M('BONDSHOUSE 両国')}],
 d12:[
