@@ -122,6 +122,38 @@ h1{margin:0;font-size:30px;line-height:1.25;font-weight:900;letter-spacing:-.02e
 </section>
 
 <style>
+.locs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.locs::-webkit-scrollbar{display:none}
+.loc{flex:none;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:48px;padding:4px 14px;border:1px solid var(--line);background:transparent;text-align:left}
+.loc b{font-size:14px;line-height:1.3}
+.loc small{font:500 10px/1.3 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.loc[aria-pressed=true]{background:var(--rust);border-color:var(--rust);color:#fff}
+.loc[aria-pressed=true] small{color:var(--rust-tint)}
+@media(hover:hover){.loc:hover{border-color:var(--ink)}}
+.rec{margin-top:14px;background:var(--card);border:1px solid var(--line);padding:14px 16px 6px}
+.rec h3{margin:0;font-size:17px;line-height:1.45;letter-spacing:-.02em}
+.rec h3 em{font-style:normal;color:var(--rust)}
+.rec .why{margin:2px 0 6px;font-size:13px;color:var(--muted)}
+.rrow{display:grid;grid-template-columns:30px 24px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:11px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left}
+.rrow:first-of-type{border-top:0}
+.rrow .rk{font:500 20px/1 var(--mono);color:var(--rust)}
+.rrow .no{margin:0}
+.rrow b{display:block;font-size:15px;line-height:1.4}
+.rrow span.s{display:block;font-size:12px;color:var(--muted)}
+.rrow .d{font:500 12px/1.3 var(--mono);text-align:right;white-space:nowrap}
+.rrow .d small{display:block;color:var(--muted)}
+@media(hover:hover){.rrow:hover b{text-decoration:underline;text-underline-offset:3px}}
+.rec .msg{font-size:13px;color:var(--rust);margin:6px 0 8px}
+.tag.rectag{display:none;background:var(--rust)}
+.stop.isrec .tag.rectag{display:inline-block}
+</style>
+<section class="section" aria-label="我在哪">
+  <h2>我在哪<span class="r">依位置推薦附近有開的市集</span></h2>
+  <div class="locs" id="locs" role="group" aria-label="出發地點"></div>
+  <div class="rec" id="rec" aria-live="polite"></div>
+</section>
+
+<style>
 .rmap{margin:14px 0 0}
 .rmap svg{display:block;width:100%;height:auto;border:1px solid #cad0c4;border-radius:4px;background:#f1f0e8;font-family:var(--sans);touch-action:manipulation}
 .rmap .water{fill:#dcdfd8}
@@ -133,23 +165,29 @@ h1{margin:0;font-size:30px;line-height:1.25;font-weight:900;letter-spacing:-.02e
 .rmap .base rect{fill:var(--ink)}
 .rmap .base text{fill:var(--ink);font:700 18px var(--mono);paint-order:stroke;stroke:#f1f0e8;stroke-width:6;stroke-linejoin:round}
 .pin{cursor:pointer;transition:opacity var(--t-m)}
-.pin circle{stroke:#f1f0e8;stroke-width:4}
+.pin .dot{stroke:#f1f0e8;stroke-width:4}
+.pin .halo{fill:none;stroke:none}
+.pin.rec .halo{stroke:var(--rust);stroke-width:3;stroke-dasharray:6 4}
+.you .ring{fill:var(--rust);opacity:.18}
+.you .me{fill:var(--rust);stroke:#fff;stroke-width:4}
+.you text{fill:var(--rust);font-size:22px;font-weight:900;paint-order:stroke;stroke:#f1f0e8;stroke-width:7;stroke-linejoin:round}
 .pin text{fill:#fff;font:500 19px var(--mono);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .pin.off{opacity:.14}
-.pin.sel circle{r:25px;stroke:var(--ink);stroke-width:3}
+.pin.sel .dot{r:25px;stroke:var(--ink);stroke-width:3}
 .tip text{fill:var(--ink);font-size:24px;font-weight:900;paint-order:stroke;stroke:#f1f0e8;stroke-width:8;stroke-linejoin:round}
 .rmap figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
 .rmap figcaption span{display:inline-flex;align-items:center;gap:6px}
 .lg-loop{width:16px;border-top:2px dashed #b9bdb3}
 .lg-base{width:10px;height:10px;background:var(--ink)}
+.lg-rec{width:14px;height:14px;border-radius:50%;border:2px dashed var(--rust)}
 .rmap .rnote{margin-left:auto}
-@media(max-width:600px){.pin circle{r:30px}.pin.sel circle{r:38px}.pin text{font-size:30px}.rmap .lbl{font-size:32px}.tip text{font-size:36px}.rmap .base text{font-size:28px}.rmap .area{font-size:26px}}
+@media(max-width:600px){.pin .dot{r:30px}.pin.sel .dot{r:38px}.pin .halo{r:42px}.you .me{r:16px}.you .ring{r:44px}.you text{font-size:34px}.pin text{font-size:30px}.rmap .lbl{font-size:32px}.tip text{font-size:36px}.rmap .base text{font-size:28px}.rmap .area{font-size:26px}}
 </style>
 <section class="section">
   <h2>地圖<span class="count" id="mc"></span></h2>
   <figure class="rmap">
     <svg id="map" role="img" aria-label="東京十二月市集位置示意圖"></svg>
-    <figcaption><span><i class="lg-loop"></i>JR 山手線</span><span><i class="lg-base"></i>住宿 BASE</span><span class="rnote">示意圖，非實際比例</span></figcaption>
+    <figcaption><span><i class="lg-loop"></i>JR 山手線</span><span><i class="lg-base"></i>住宿 BASE</span><span><i class="lg-rec"></i>推薦</span><span class="rnote">示意圖，非實際比例</span></figcaption>
   </figure>
 </section>
 
@@ -243,7 +281,8 @@ function drawMap(){
   [x,y]=P(35.738,139.812);s+=`<text class="area" x="${x}" y="${y}" text-anchor="middle">SUMIDA</text>`;
   for(const[n,a,l,side]of STN){[x,y]=P(a,l);s+=`<circle class="stn" cx="${x}" cy="${y}" r="8"/><text class="lbl" x="${x+side*16}" y="${y+8}" text-anchor="${side>0?"start":"end"}">${n}</text>`}
   const bg=innerWidth<=600;for(const[n,a,l,side]of BASES){[x,y]=P(a,l);s+=`<g class="base"><rect x="${x-9}" y="${y-9}" width="18" height="18"/><text x="${side>0?x+10:x}" y="${side>0?y+(bg?44:34):y-(bg?22:18)}" text-anchor="${side>0?"end":"middle"}">${n}</text></g>`}
-  s+=EV.map(e=>{const[x,y]=P(e.lat,e.lng);return`<g class="pin" data-i="${e.i}" tabindex="0" role="button" aria-label="${esc(e.n)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="18" fill="${CAT[e.c].c}"/><text>${e.i}</text></g>`}).join("")+`<g id="tip" class="tip"></g>`;
+  s+=`<g id="you" class="you"></g>`;
+  s+=EV.map(e=>{const[x,y]=P(e.lat,e.lng);return`<g class="pin" data-i="${e.i}" tabindex="0" role="button" aria-label="${esc(e.n)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="halo" r="27"/><circle class="dot" r="18" fill="${CAT[e.c].c}"/><text>${e.i}</text></g>`}).join("")+`<g id="tip" class="tip"></g>`;
   map.innerHTML=s;
 }
 function drawDays(){
@@ -256,10 +295,44 @@ const pin=`<svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></
 function drawList(){
   $("list").innerHTML=EV.map(e=>{const first=e.d[0]===1?"12/1":e.dt.split(/[・–]/)[0];const inTrip=e.d.some(d=>TRIP.includes(d));return`<li class="stop" id="ev${e.i}" style="--c:${CAT[e.c].c}">
   <div class="stime"><b>${esc(first)}</b><span class="num">${esc(e.dt)}</span><span class="no">${e.i}</span></div>
-  <div class="sbody"><h3>${esc(e.n)}<span class="tag">${CAT[e.c].n}</span>${inTrip?'<span class="tag trip">旅程中</span>':""}</h3><p class="ja" lang="ja">${esc(e.ja)}</p>
+  <div class="sbody"><h3>${esc(e.n)}<span class="tag rectag">推薦！</span><span class="tag">${CAT[e.c].n}</span>${inTrip?'<span class="tag trip">旅程中</span>':""}</h3><p class="ja" lang="ja">${esc(e.ja)}</p>
   <p class="hrs">${esc(e.h)}</p><p class="detail">${esc(e.t)}</p>
   <dl class="meta"><dt>地點</dt><dd>${esc(e.p)}</dd><dt>車站</dt><dd>${esc(e.s)}</dd><dt>入場</dt><dd>${esc(e.f)}</dd></dl>
   <div class="sact"><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.ja)}" target="_blank" rel="noopener">Google 地圖${pin}</a><button class="btn locate" data-i="${e.i}">在地圖上看</button></div></div></li>`}).join("");
+}
+const LOCS=[
+{k:"asakusa",n:"淺草",s:"BASE 01・12/11",lat:35.7120,lng:139.7930,w:"淺草周邊：晴空塔、上野一帶都近"},
+{k:"nakano",n:"中野",s:"BASE 02・12/12–15",lat:35.6905,lng:139.6740,w:"中野出發：丸之內線／中央線往市中心"},
+{k:"shinjuku",n:"新宿",s:"SHINJUKU",lat:35.6896,lng:139.7006,w:"新宿出發：往澀谷、六本木、世田谷都順"},
+{k:"tokyo",n:"東京站・銀座",s:"MARUNOUCHI",lat:35.6812,lng:139.7671,w:"東京站周邊：丸之內、有樂町步行可到"},
+{k:"shibuya",n:"澀谷",s:"SHIBUYA",lat:35.6580,lng:139.7016,w:"澀谷出發：惠比壽一站、世田谷線也近"},
+{k:"roppongi",n:"六本木",s:"ROPPONGI",lat:35.6628,lng:139.7314,w:"六本木周邊：麻布台、東京鐵塔、赤坂走得到"},
+{k:"ueno",n:"上野",s:"UENO",lat:35.7138,lng:139.7773,w:"上野出發：淺草、晴空塔都在附近"},
+{k:"gps",n:"目前位置",s:"GPS",lat:0,lng:0,w:"依手機定位計算"}];
+let here=LOCS[0],recIds=new Set(),locMsg="";
+{const t=new Date(),m=t.getMonth(),d=t.getDate();if(t.getFullYear()===2026&&m===11&&d>=12&&d<=15)here=LOCS[1]}
+const km=(a,b)=>{const r=Math.PI/180,x=(b.lng-a.lng)*r*Math.cos((a.lat+b.lat)/2*r),y=(b.lat-a.lat)*r;return Math.hypot(x,y)*6371};
+const howFar=k=>k<=1.8?{a:`步行約 ${Math.max(3,Math.round(k*1.3/4.5*60))} 分`,b:`直線 ${k.toFixed(1)} km`}:{a:`直線 ${k.toFixed(1)} km`,b:"建議搭電車"};
+function drawLocs(){$("locs").innerHTML=LOCS.map(l=>`<button class="loc" data-k="${l.k}" aria-pressed="${l.k===here.k}"><b>${l.n}</b><small>${l.s}</small></button>`).join("")}
+function drawRec(){
+  const vis=EV.filter(visible).map(e=>({e,k:km(here,e)})).sort((a,b)=>a.k-b.k),top=vis.slice(0,3);
+  recIds=new Set(top.map(t=>t.e.i));
+  const when=day?`12/${day}（${wd(day)}）`:tripOnly?"旅程 12/11–15 期間":"十二月";
+  let h=locMsg?`<p class="msg">${esc(locMsg)}</p>`:"";
+  if(here.k==="gps"&&!here.lat){$("rec").innerHTML=h+`<h3>正在取得目前位置…</h3><p class="why">請在瀏覽器允許定位。</p>`;return}
+  h+=`<h3>從<em>${esc(here.n)}</em>出發，${when}推薦</h3><p class="why">${esc(here.w)}・依直線距離排序</p>`;
+  h+=top.length?top.map((t,j)=>{const f=howFar(t.k),e=t.e;return`<button class="rrow" data-i="${e.i}"><span class="rk">${j+1}</span><span class="no" style="--c:${CAT[e.c].c}">${e.i}</span><span><b>${esc(e.n)}</b><span class="s">${esc(day||e.d.length<25?e.dt:CAT[e.c].n)}・${esc(e.h.split("（")[0].split("／")[0])}</span></span><span class="d">${f.a}<small>${f.b}</small></span></button>`}).join(""):`<p class="why">這個條件下沒有開的市集，換個日期或類別看看。</p>`;
+  $("rec").innerHTML=h;
+  const g=$("you");
+  if(here.lat){const[x,y]=P(here.lat,here.lng),inside=x>-20&&x<W+20&&y>-20&&y<H+20,big=innerWidth<=600;g.innerHTML=inside?`<circle class="ring" cx="${x}" cy="${y}" r="30"/><circle class="me" cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y-(big?52:38)}" text-anchor="middle">你在 ${esc(here.n)}</text>`:""}else g.innerHTML="";
+  map.querySelectorAll(".pin").forEach(p=>p.classList.toggle("rec",recIds.has(+p.dataset.i)));
+  document.querySelectorAll(".stop").forEach(c=>c.classList.toggle("isrec",recIds.has(+c.id.slice(2))));
+}
+function locate(){
+  const g=LOCS.find(l=>l.k==="gps");g.lat=0;locMsg="";here=g;drawLocs();drawRec();
+  const fail=m=>{locMsg=m;here=LOCS[0];drawLocs();drawRec()};
+  if(!navigator.geolocation)return fail("這個瀏覽器無法定位，先用淺草推薦。");
+  try{navigator.geolocation.getCurrentPosition(p=>{const c={lat:p.coords.latitude,lng:p.coords.longitude};if(km(c,{lat:35.68,lng:139.76})>40)return fail("你目前不在東京市區，先用淺草推薦。");g.lat=c.lat;g.lng=c.lng;drawRec()},()=>fail("無法取得位置，改選上面的地點。"),{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}catch(err){fail("無法取得位置，改選上面的地點。")}
 }
 function visible(e){if(!on[e.c])return false;if(day)return e.d.includes(day);if(tripOnly)return e.d.some(d=>TRIP.includes(d));return true}
 function update(){
@@ -269,6 +342,7 @@ function update(){
   $("nl").textContent=day?`個市集在 12/${day}（${wd(day)}）有開`:tripOnly?"個市集在旅程 12/11–15 期間有開":"個市集在十二月";
   $("empty").hidden=n>0;
   if(sel&&!visible(EV[sel-1]))select(null);
+  drawRec();
 }
 function select(i,scrollTo){
   sel=i;
@@ -283,7 +357,9 @@ function select(i,scrollTo){
   if(scrollTo==="card")$("ev"+i).scrollIntoView({behavior:rm,block:"start"});
   if(scrollTo==="map")map.scrollIntoView({behavior:rm,block:"center"});
 }
-drawMap();drawDays();drawCats();drawList();update();
+drawMap();drawDays();drawCats();drawList();drawLocs();update();
+$("locs").addEventListener("click",ev=>{const b=ev.target.closest(".loc");if(!b)return;locMsg="";if(b.dataset.k==="gps")return locate();here=LOCS.find(l=>l.k===b.dataset.k);drawLocs();drawRec()});
+$("rec").addEventListener("click",ev=>{const b=ev.target.closest(".rrow");if(b)select(+b.dataset.i,"card")});
 {const b=$("days").querySelector('[data-d="11"]');if(b)$("days").scrollLeft=b.offsetLeft-$("days").offsetLeft-56}
 $("days").addEventListener("click",ev=>{const b=ev.target.closest(".day");if(!b)return;day=+b.dataset.d;if(day)tripOnly=false;const sl=$("days").scrollLeft;drawDays();drawCats();$("days").scrollLeft=sl;update()});
 $("cats").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;if(b.id==="trip"){tripOnly=!tripOnly;day=0;const sl=$("days").scrollLeft;drawDays();$("days").scrollLeft=sl;b.setAttribute("aria-pressed",tripOnly)}else{on[b.dataset.c]=!on[b.dataset.c];b.setAttribute("aria-pressed",on[b.dataset.c])}update()});
