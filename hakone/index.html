@@ -192,8 +192,11 @@ h1,h2,h3{margin:0;letter-spacing:-.02em;text-wrap:balance}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
 /* bottom nav */
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:45;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--paper);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr)}
-body:not([data-phase=pre]) .bnav{grid-template-columns:repeat(3,1fr)}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:45;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--paper);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(5,1fr)}
+body:not([data-phase=pre]) .bnav{grid-template-columns:repeat(4,1fr)}
+.bnav a.mk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:var(--muted);text-decoration:none}
+.topnav a.mk{display:flex;align-items:center;padding:0 16px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none}.topnav a.mk:hover{color:var(--ink)}
+
 body:not([data-phase=pre]) [data-page=check]{display:none}
 .bnav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;color:var(--muted)}
 .bnav .ico{width:26px;height:26px;stroke-width:2.1}
@@ -327,6 +330,7 @@ button.inner:active{opacity:.72;transform:scale(.98)}
  <symbol id="i-torii" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1.5 4.8Q12 7.1 22.5 4.8L21 7.7Q12 9 3 7.7Z"/><path d="M6.9 8 6 20m11.1-12 .9 12M4.7 11.5h14.6M4.6 20h2.8m9.2 0h2.8"/></symbol>
  <symbol id="i-map" viewBox="0 0 24 24"><path d="m2.5 6.2 6-3 7 3 6-3v14.6l-6 3-7-3-6 3Zm6-3v14.6m7-11.6v14.6"/></symbol>
  <symbol id="i-checklist" viewBox="0 0 24 24"><path d="m2.7 7.1 2 2.1 3.6-4.1M11.5 7.2H21m-18.3 9 2 2.1 3.6-4.1m3.2 2.1H21"/></symbol>
+ <symbol id="i-market" viewBox="0 0 24 24"><path d="M3.2 9.2 4.8 4h14.4l1.6 5.2"/><path d="M3.2 9.2a2.95 2.95 0 0 0 5.9 0 2.95 2.95 0 0 0 5.9 0 2.95 2.95 0 0 0 5.8 0"/><path d="M5 12v8M19 12v8M3.4 20h17.2M9.6 20v-4.4h4.8V20"/></symbol>
  <symbol id="i-journal" viewBox="0 0 24 24"><rect x="3.4" y="3.8" width="17.2" height="16.4" rx="1.4"/><path d="M7.3 4v16m4-11h5.8m-5.8 4.4h4.2"/></symbol>
  <symbol id="i-fuji" viewBox="0 0 24 24"><path d="M2.5 19.5 9.3 8.4Q12 6.6 14.7 8.4l6.8 11.1Z"/><path d="m7.7 11.3 1.9 1.4 1.5-1.2 1.5 1.4 1.5-1.4 1.9 1.4"/></symbol>
  <symbol id="j-lake" viewBox="0 0.6 16 16"><g fill="currentColor" stroke="currentColor"><circle cx="10.5" cy="3.3" r="1.55" stroke="none"/><path d="M9.7 5.8 8.2 9.4M9.4 6.5l1.9 1.1 1.4-1.3M9.4 6.5l-2 .3-1.1 1.7M8.2 9.4l2.4.9-.4 2.5M8.2 9.4l-1.6 1.9-2.3.9" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M2.4 14.4q1.4-1 2.8 0t2.8 0 2.8 0 2.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
@@ -341,7 +345,7 @@ button.inner:active{opacity:.72;transform:scale(.98)}
  <a class="brand" href="#today"><img src="img/logo.svg" width="215" height="26" alt="HAKONE / GORA. 箱根・強羅 手札首頁"></a>
  <span class="when num">12.17—12.19</span>
  <nav class="topnav" aria-label="主選單">
-  <button data-page="today">首頁</button><button data-page="route">行程</button><button data-page="check">行前清單</button><button data-page="more">記錄</button>
+  <button data-page="today">首頁</button><button data-page="route">行程</button><button data-page="check">行前清單</button><button data-page="more">記錄</button><a class="mk" href="../markets/">市集</a>
  </nav>
  <nav class="journey" aria-label="切換旅程"><a href="../fuji/" title="FUJI / 河口湖 12/11–15" aria-label="切換到河口湖馬拉松與東京旅程，12 月 11 日至 15 日"><svg aria-hidden="true"><use href="#j-lake"/></svg></a><a href="../" title="日光・宇都宮 12/15–17" aria-label="切換到日光・宇都宮旅程，12 月 15 日至 17 日"><svg aria-hidden="true"><use href="#j-torii"/></svg></a><span class="on" aria-current="page" title="箱根・強羅 12/17–19"><svg aria-hidden="true"><use href="#j-fuji"/></svg><span class="sr">目前旅程：箱根・強羅旅程，12 月 17 日至 19 日</span></span></nav>
 </div></header>
@@ -360,6 +364,7 @@ button.inner:active{opacity:.72;transform:scale(.98)}
  <button data-page="route"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>行程</button>
  <button data-page="check"><svg class="ico" aria-hidden="true"><use href="#i-checklist"/></svg>清單</button>
  <button data-page="more"><svg class="ico" aria-hidden="true"><use href="#i-journal"/></svg>記錄</button>
+ <a class="mk" href="../markets/" aria-label="東京十二月市集地圖"><svg class="ico" aria-hidden="true"><use href="#i-market"/></svg>市集</a>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
