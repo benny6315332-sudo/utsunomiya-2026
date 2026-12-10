@@ -56,7 +56,9 @@ window.SHOPS = [
 ["nanamica","中京區・富小路通","City Boy 必朝聖的都市機能品牌，GORE-TEX 風衣與海洋休閒元素融合得恰到好處。","nanamica+Kyoto"],
 ["atmos Kyoto","中京區・新京極通","日本指標性球鞋名所 atmos 京都分店，限量聯名球鞋、街頭服飾與球鞋周邊一應俱全。","atmos+Kyoto"],
 ["Billy’s Kyoto","中京區・四條通","主打「Tokyo から世界へ」的球鞋選貨店，經常推出 BILLY'S 獨家限定配色的 Vans 與日系鞋款。","BILLY%27S+ENT+Kyoto"],
-["Tom Wood Kyoto","中京區・三條通","挪威北歐極簡珠寶品牌首間日本旗艦店，町家空間展示經典天然石印戒、純銀項鍊與耳環。","Tom+Wood+Kyoto"]
+["Tom Wood Kyoto","中京區・三條通","挪威北歐極簡珠寶品牌首間日本旗艦店，町家空間展示經典天然石印戒、純銀項鍊與耳環。","Tom+Wood+Kyoto"],
+["elephants","中京區・十文字町","京都高階街頭選貨代表，網羅 Off-White、Balenciaga、Fear of God、READYMADE 等品牌，町家格子與杉皮元素打造新舊共存的空間。烏丸站步行約 3～5 分，營業 11:00–20:00。","https://maps.app.goo.gl/r1mtgiMJ7u5rZy9Y9"],
+["Why are you here.....? Kyoto","中京區・麩屋町通","大阪發跡的選貨名店，2026 年 8 月進駐麩屋町，橫跨精品、設計師與街頭，網羅 THE ROW、VUJA DÉ、OMAR AFRIDI 等品牌。營業 11:00–20:00，週三休。","https://maps.app.goo.gl/rgQZGg63d2xiJNik9"]
 ];
 window.CAFES = [
 ["Cafe Komusubi","京都市區・職人咖啡","溫馨親切的獨立咖啡小店，細膩手沖與每日手作輕食甜點，充滿在地生活溫度。","Cafe+komusubi+Kyoto"],

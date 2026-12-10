@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KYOTO CITY GUIDE｜京都選物與咖啡散步</title>
-<meta name="description" content="京都 57 間選物店與 30 間咖啡茶屋清單，一鍵開啟 Google Maps。">
+<meta name="description" content="京都 59 間選物店與 30 間咖啡茶屋清單，一鍵開啟 Google Maps。">
 <meta name="theme-color" content="#F3EFE6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,11 +92,11 @@ footer .r{border-top:1px solid var(--ink);padding-top:12px;display:flex;justify-
 <body data-tab="shop">
 
 <header class="mast wrap">
-  <div class="rule-top"><span>CITY BOY WALKING &amp; SHOPPING ISSUE</span><span>KYOTO, JAPAN • 87 SPOTS</span></div>
+  <div class="rule-top"><span>CITY BOY WALKING &amp; SHOPPING ISSUE</span><span>KYOTO, JAPAN • 89 SPOTS</span></div>
   <h1><span class="en">KYOTO CITY GUIDE</span><span class="zh">京都選物與咖啡散步</span></h1>
-  <p class="lede">穿梭於町家老屋與現代建築之間——精選 57 間日系選貨、職人丹寧、香氛銀飾店鋪，以及 30 間自家烘焙咖啡與茶屋清單。點 MAP 直接開 Google Maps；點 ☆ 收藏想去的店，會記在這支手機上。</p>
+  <p class="lede">穿梭於町家老屋與現代建築之間——精選 59 間日系選貨、職人丹寧、香氛銀飾店鋪，以及 30 間自家烘焙咖啡與茶屋清單。點 MAP 直接開 Google Maps；點 ☆ 收藏想去的店，會記在這支手機上。</p>
   <div class="stats">
-    <div><b>57</b><span>SHOPS 逛店</span></div>
+    <div><b>59</b><span>SHOPS 逛店</span></div>
     <div><b>30</b><span>COFFEE &amp; TEA 咖啡茶屋</span></div>
     <div><b id="favCount">0</b><span>SAVED 已收藏</span></div>
   </div>
@@ -106,7 +106,7 @@ footer .r{border-top:1px solid var(--ink);padding-top:12px;display:flex;justify-
 <div class="controls">
   <div class="wrap">
     <div class="seg" role="tablist">
-      <button role="tab" data-tab="shop" aria-selected="true">逛店清單<small>57</small></button>
+      <button role="tab" data-tab="shop" aria-selected="true">逛店清單<small>59</small></button>
       <button role="tab" data-tab="cafe" aria-selected="false">咖啡與茶屋<small>30</small></button>
     </div>
     <div class="row2">
@@ -161,7 +161,7 @@ footer .r{border-top:1px solid var(--ink);padding-top:12px;display:flex;justify-
       return '<li class="item'+(fav?' is-fav':'')+'"><span class="no">'+String(i+1).padStart(2,"0")+'</span>'+
         '<div><div class="name">'+esc(r[0])+'</div><div class="area">'+esc(r[1])+'</div></div>'+
         '<p class="note">'+esc(r[2])+'</p>'+
-        '<div class="acts"><a class="map" href="https://www.google.com/maps/search/?api=1&query='+r[3]+'" target="_blank" rel="noopener">MAP ↗</a>'+
+        '<div class="acts"><a class="map" href="'+(/^https?:/.test(r[3])?r[3]:'https://www.google.com/maps/search/?api=1&query='+r[3])+'" target="_blank" rel="noopener">MAP ↗</a>'+
         '<button class="star" data-k="'+k+'" aria-pressed="'+fav+'" aria-label="收藏 '+esc(r[0])+'">'+(fav?"★":"☆")+'</button></div></li>';
     }).join("");
     $("#list").innerHTML=html||'<li class="empty">沒有符合的店家</li>';
