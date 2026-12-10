@@ -306,6 +306,7 @@ button.inner:active{opacity:.72;transform:scale(.98)}
 .who{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}.who span{font-size:11px;font-weight:700;padding:1px 7px;border:1px solid var(--line);color:var(--muted)}
 .checkrow .txt small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.5}
 .trip-index .checkrow .txt small{color:var(--on-ink-muted)}
+.mkthumb{display:grid;place-items:center;background:var(--ink)}.mkthumb svg{width:34px;height:34px}
 .base{padding:14px 0;border-top:1px solid var(--line)}.base:first-of-type{border-top:0}
 .base .k{font:500 11px var(--mono);letter-spacing:.08em;color:var(--muted)}
 .base h3{font-size:17px;line-height:1.4;margin:4px 0 2px}.base p{margin:0 0 10px;font-size:13px;color:var(--muted)}
@@ -574,6 +575,7 @@ function renderToday(){
  settle();document.getElementById('page-today').innerHTML=`${tripCover(false,status,below)}
  ${bento()}
  <div class="section"><h2>五天路線</h2>${routeMap(mapFocus,'today')}${dayLinks()}</div>
+ <div class="section"><h2>東京市集</h2><a class="dayrow" href="../markets/"><span class="thumb mkthumb" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#f4f3ee" d="M2 9 5 3h14l3 6Z"/><path fill="#e39a71" d="M2 9h20v2.2H2z"/><path fill="none" stroke="#f4f3ee" stroke-width="2" d="M4.5 11v10m15-10v10M3 21h18"/><path fill="#f4f3ee" d="M8 15h8v6H8z"/></svg></span><div class="dtxt"><div class="dmeta"><span class="num">12/11–15</span>・旅程中有開 13 個</div><h3>東京十二月市集地圖</h3><p>大江戶骨董市・赤坂蚤之市・世田谷破爛市・聖誕市集</p></div>${I('right')}</a></div>
  <div class="section"><h2>交通與住宿</h2>${FLIGHTS.map(f=>`<div class="base"><div class="k">${f[0]}</div><div class="flight"><span>${f[1]}</span><s>→</s><span>${f[2]}</span></div><h3 class="num">${f[3]}</h3><p>${TX(f[4])}</p></div>`).join('')}${Object.values(HOTELS).map(hotelBlock).join('')}</div>`;startMtn()}
 function hotelBlock(h){return `<div class="base"><div class="k">${h.k}</div><h3>${esc(h.name)}</h3><p>${esc(h.note)}<br>${esc(h.addr)}</p><div class="btnrow"><a class="btn dark" href="${M(h.q)}" target="_blank" rel="noopener">地圖${I('out')}</a><button class="btn ghost" onclick="copyTxt('${h.addr.replace(/'/g,"\\'")}',this)">複製日文地址</button></div></div>`}
 function copyTxt(t,b){const o=b.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='已複製'},()=>{b.textContent='無法複製，請長按地址'}).finally(()=>setTimeout(()=>b.textContent=o,1600))}

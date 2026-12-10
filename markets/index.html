@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eae9e3">
+<meta name="description" content="東京 2026 年 12 月市集地圖：聖誕市集、骨董市、手作市與歲末市">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<title>TOKYO / MARKETS — 東京十二月市集地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  旅行手札的延伸章節：安靜、精準，和 NIKKO / FUJI / HAKONE 同一本
+   IDEA   手札裡夾的一張市集折頁地圖
+   PICTURE 手札示意地圖：山手線、隅田川、東京灣、編號圖釘、BASE 住宿
+   COLOUR 紙 #eae9e3／墨 #202521／鏽紅 #9a5531；分類用手札既有的鏽紅、靛藍、墨綠、墨
+   TYPE   Noto Sans TC 900 標題、DM Mono 日期時間、Archivo 數字與品牌字
+   LAYOUT 4px 頂線＋56px 黏頂列 → lead → 日期與類別 → 地圖 → 清單，760px 單欄 */
+:root{
+ color-scheme:light;
+ --paper:#eae9e3;--card:#f4f3ee;--ink:#202521;--muted:#5c645e;--line:#c3c8bf;
+ --rust:#9a5531;--rust-tint:#efe1d6;--rust-soft:#e39a71;--on-ink:#f4f3ee;--tile:#dddcd3;
+ --c-xmas:#9a5531;--c-antique:#3f5f78;--c-craft:#4f6453;--c-trad:#202521;
+ --header:56px;
+ --mono:'DM Mono',ui-monospace,monospace;--sans:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif;--display:'Archivo','Noto Sans TC',sans-serif;
+ --ease:cubic-bezier(.22,1,.36,1);--t-s:.15s;--t-m:.25s;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--header) + 12px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--rust);color:#fff}
+:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+[lang=ja]{font-family:'Noto Sans JP',var(--sans)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+@media(min-width:860px){.wrap{padding:0 28px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="j-lake" viewBox="0 0.6 16 16"><g fill="currentColor" stroke="currentColor"><circle cx="10.5" cy="3.3" r="1.55" stroke="none"/><path d="M9.7 5.8 8.2 9.4M9.4 6.5l1.9 1.1 1.4-1.3M9.4 6.5l-2 .3-1.1 1.7M8.2 9.4l2.4.9-.4 2.5M8.2 9.4l-1.6 1.9-2.3.9" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M2.4 14.4q1.4-1 2.8 0t2.8 0 2.8 0 2.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol><symbol id="j-torii" viewBox="0 0 16 16"><path fill="currentColor" d="m1 2 3 1h8l3-1v2l-3 1H4L1 4Zm3 3h2L5 14H3Zm6 0h2l1 9h-2Z"/><path fill="currentColor" d="M2 7h12v2H2z"/></symbol><symbol id="j-fuji" viewBox="0 0.80 16 16"><path fill="currentColor" d="M5.55 6.30Q5.83 5.04 6.00 3.60H10.00Q10.17 5.04 10.45 6.30L9.60 5.45L8.75 6.75L8.00 5.95L7.25 6.75L6.40 5.45Z"/><path fill="currentColor" d="M1.20 14.00Q4.12 11.90 5.36 7.10L6.40 6.25L7.25 7.55L8.00 6.75L8.75 7.55L9.60 6.25L10.64 7.10Q11.88 11.90 14.80 14.00Z"/></symbol></svg>
+
+<style>
+.topline{height:4px;background:var(--ink)}
+header{position:sticky;top:0;z-index:40;height:var(--header);background:var(--paper);border-bottom:1px solid var(--ink)}
+.head{height:100%;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;font:800 17px/1 var(--display);letter-spacing:.01em;white-space:nowrap}
+.brand svg{width:24px;height:24px;flex:none}
+.brand .dot{color:var(--rust)}
+.when{display:none;margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.journey{flex:none;margin-left:auto;display:flex;align-items:center;padding:3px;border-radius:17px;background:var(--ink)}
+.journey>*{position:relative;display:grid;place-items:center;width:43px;height:28px;border-radius:14px;color:#8f978f;transition:background var(--t-s),color var(--t-s)}
+.journey>*:before{content:"";position:absolute;inset:-8px -1.5px}
+.journey svg{width:18px;height:18px;flex:none}
+@media(hover:hover){.journey a:hover{color:#ebe8df}}
+.journey a:focus-visible{outline:2px solid var(--rust-soft);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:380px){.brand{font-size:15px}}
+@media(min-width:860px){:root{--header:64px}header .wrap{max-width:1040px}.when{display:inline}.journey{margin-left:20px}}
+</style>
+<div class="topline"></div>
+<header><div class="wrap head">
+  <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#202521" d="M2 9 5 3h14l3 6Z"/><path fill="#9a5531" d="M2 9h20v2.2H2z"/><path fill="none" stroke="#202521" stroke-width="2" d="M4.5 11v10m15-10v10M3 21h18"/><path fill="#202521" d="M8 15h8v6H8z"/></svg>TOKYO / MARKETS<span class="dot">.</span></span>
+  <span class="when num">12.01—12.31</span>
+  <nav class="journey" aria-label="切換旅程"><a href="../fuji/" title="FUJI / 河口湖 12/11–15" aria-label="切換到河口湖馬拉松與東京旅程，12 月 11 日至 15 日"><svg aria-hidden="true"><use href="#j-lake"/></svg></a><a href="../" title="日光・宇都宮 12/15–17" aria-label="切換到日光・宇都宮旅程，12 月 15 日至 17 日"><svg aria-hidden="true"><use href="#j-torii"/></svg></a><a href="../hakone/" title="箱根・強羅 12/17–19" aria-label="切換到箱根・強羅旅程，12 月 17 日至 19 日"><svg aria-hidden="true"><use href="#j-fuji"/></svg></a></nav>
+</div></header>
+
+<style>
+.lead{padding:28px 0 4px}
+.kicker{font:500 11px/1.4 var(--mono);letter-spacing:.12em;color:var(--muted);display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+h1{margin:0;font-size:30px;line-height:1.25;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+.lead h2{margin:18px 0 0;font-size:22px;line-height:1.4;font-weight:900;letter-spacing:-.02em}
+.lead h2 .num{font-size:40px;font-weight:500;color:var(--rust);letter-spacing:-.04em;margin-right:4px}
+.lead p{margin:6px 0 0;color:var(--muted);font-size:14px;text-wrap:pretty}
+@media(min-width:860px){h1{font-size:36px}}
+</style>
+<main class="wrap">
+<section class="lead">
+  <p class="kicker">DEC 2026 ・ MARKET MAP</p>
+  <h1>東京十二月市集地圖</h1>
+  <h2 aria-live="polite"><span class="num" id="n">18</span><span id="nl">個市集</span></h2>
+  <p id="sub">聖誕市集、骨董市、手作市與歲末市。點日期看當天有開的，點地圖編號看詳細。</p>
+</section>
+
+<style>
+.section{margin-top:30px}
+.section>h2{margin:0;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;padding-bottom:8px;border-bottom:1px solid var(--ink);display:flex;align-items:baseline;gap:8px}
+.section>h2 .count{color:var(--rust);font-family:var(--mono);font-weight:500}
+.section>h2 .r{margin-left:auto;font-weight:500;letter-spacing:0;font-size:12px}
+.days{display:flex;gap:6px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;scroll-snap-align:start;width:46px;min-height:56px;border:1px solid var(--line);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;transition:background var(--t-s),border-color var(--t-s)}
+.day b{font:500 17px/1.1 var(--mono);letter-spacing:-.02em}
+.day i{font-style:normal;font-size:11px;font-weight:500;color:var(--muted)}
+.day.we i{color:var(--rust)}
+.day.trip::after{content:"";position:absolute;left:9px;right:9px;bottom:5px;height:2px;background:var(--rust)}
+.day.all{width:auto;padding:0 14px;font-size:13px;font-weight:700}
+.day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.day[aria-pressed=true] i{color:var(--on-ink)}
+.day[aria-pressed=true].trip::after{background:var(--rust-soft)}
+@media(hover:hover){.day:hover{border-color:var(--ink)}}
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:700}
+.chip::before{content:"";width:10px;height:10px;background:var(--c)}
+.chip[aria-pressed=false]{color:var(--muted);border-style:dashed}
+.chip[aria-pressed=false]::before{background:none;box-shadow:inset 0 0 0 1.5px var(--c)}
+.chip.trip{border-color:var(--ink)}
+.chip.trip::before{background:var(--rust);height:2px;width:14px}
+.chip.trip[aria-pressed=true]{background:var(--ink);color:var(--on-ink);border-style:solid}
+.chip.trip[aria-pressed=true]::before{background:var(--rust-soft)}
+@media(hover:hover){.chip:hover{border-color:var(--ink)}}
+.help{font-size:12px;color:var(--muted);margin:8px 0 0}
+</style>
+<section class="section" aria-label="篩選">
+  <h2>日期<span class="r num">底線＝旅程 12/11–15・鏽紅＝週末</span></h2>
+  <div class="days" id="days" role="group" aria-label="日期"></div>
+  <div class="filters" id="cats" role="group" aria-label="類別"></div>
+</section>
+
+<style>
+.rmap{margin:14px 0 0}
+.rmap svg{display:block;width:100%;height:auto;border:1px solid #cad0c4;border-radius:4px;background:#f1f0e8;font-family:var(--sans);touch-action:manipulation}
+.rmap .water{fill:#dcdfd8}
+.rmap .river{fill:none;stroke:#dcdfd8;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.rmap .loop{fill:none;stroke:#b9bdb3;stroke-width:4;stroke-dasharray:14 7}
+.rmap .stn{fill:#f1f0e8;stroke:#8f978f;stroke-width:3}
+.rmap .lbl{fill:var(--muted);font-size:22px;font-weight:500;paint-order:stroke;stroke:#f1f0e8;stroke-width:6;stroke-linejoin:round}
+.rmap .area{fill:#8f978f;font:500 18px var(--mono);letter-spacing:.12em}
+.rmap .base rect{fill:var(--ink)}
+.rmap .base text{fill:var(--ink);font:700 18px var(--mono);paint-order:stroke;stroke:#f1f0e8;stroke-width:6;stroke-linejoin:round}
+.pin{cursor:pointer;transition:opacity var(--t-m)}
+.pin circle{stroke:#f1f0e8;stroke-width:4}
+.pin text{fill:#fff;font:500 19px var(--mono);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin.off{opacity:.14}
+.pin.sel circle{r:25px;stroke:var(--ink);stroke-width:3}
+.tip text{fill:var(--ink);font-size:24px;font-weight:900;paint-order:stroke;stroke:#f1f0e8;stroke-width:8;stroke-linejoin:round}
+.rmap figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
+.rmap figcaption span{display:inline-flex;align-items:center;gap:6px}
+.lg-loop{width:16px;border-top:2px dashed #b9bdb3}
+.lg-base{width:10px;height:10px;background:var(--ink)}
+.rmap .rnote{margin-left:auto}
+@media(max-width:600px){.pin circle{r:30px}.pin.sel circle{r:38px}.pin text{font-size:30px}.rmap .lbl{font-size:32px}.tip text{font-size:36px}.rmap .base text{font-size:28px}.rmap .area{font-size:26px}}
+</style>
+<section class="section">
+  <h2>地圖<span class="count" id="mc"></span></h2>
+  <figure class="rmap">
+    <svg id="map" role="img" aria-label="東京十二月市集位置示意圖"></svg>
+    <figcaption><span><i class="lg-loop"></i>JR 山手線</span><span><i class="lg-base"></i>住宿 BASE</span><span class="rnote">示意圖，非實際比例</span></figcaption>
+  </figure>
+</section>
+
+<style>
+.list{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:16px 0 18px;border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--header) + 12px)}
+.stop.off{display:none}
+.stime b{display:block;font:500 17px/1.2 var(--mono);letter-spacing:-.02em}
+.stime span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.no{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--c);color:#fff;font:500 13px/1 var(--mono);margin-top:8px}
+.sbody h3{margin:0;font-size:18px;line-height:1.45;letter-spacing:-.02em}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--c);padding:0 6px;margin-left:6px;vertical-align:2px;letter-spacing:0}
+.tag.trip{background:var(--rust-tint);color:var(--rust)}
+.ja{margin:0;font-size:12px;color:var(--muted)}
+.hrs{margin:8px 0 0;font:500 13px/1.6 var(--mono);color:var(--ink)}
+.detail{margin:8px 0 0;font-size:14px;line-height:1.8;color:#4d554f}
+.meta{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:2px 10px;margin:10px 0 0;font-size:13px}
+.meta dt{color:var(--muted);font-weight:700}.meta dd{margin:0}
+.sact{display:flex;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;font-size:14px;font-weight:700;transition:background var(--t-s),color var(--t-s)}
+.btn.dark{background:var(--ink);color:var(--on-ink)}
+.btn .ico{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.btn.dark:hover{background:#3a423c}.btn:not(.dark):hover{background:var(--card)}}
+.stop.sel{background:linear-gradient(var(--card),var(--card)) padding-box;box-shadow:-18px 0 0 var(--card),18px 0 0 var(--card)}
+.stop.sel .stime b{color:var(--rust)}
+.empty{padding:18px 0;color:var(--muted);font-size:14px}
+@media(min-width:860px){.stop{grid-template-columns:72px minmax(0,1fr);gap:16px}.stop.sel{box-shadow:-28px 0 0 var(--card),28px 0 0 var(--card)}}
+</style>
+<section class="section">
+  <h2>市集清單<span class="count" id="lc"></span></h2>
+  <ol class="list" id="list"></ol>
+  <p class="empty" id="empty" hidden>這天沒有符合條件的市集，換個日期或類別看看。</p>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--ink);margin-top:40px;padding:22px 0 40px;font-size:12px;color:var(--muted)}
+footer p{margin:0 0 6px;max-width:62ch}
+footer .fb{font:800 15px var(--display);color:var(--ink);margin-bottom:10px}
+</style>
+<footer><div class="wrap">
+  <p class="fb">TOKYO / MARKETS<span style="color:var(--rust)">.</span> DEC 2026</p>
+  <p>資料整理自 2026 年 11–12 月各主辦單位與旅遊媒體公告（MATCHA、Let's Enjoy Tokyo、Trip.com、世田谷區公告等）。戶外市集遇雨可能中止，出發前請再確認官網。</p>
+  <p>聖誕市集標示 12/1 起，代表 12 月前就已開幕、一路開到 12/25。</p>
+</div></footer>
+
+<script>
+{
+const CAT={xmas:{n:"聖誕市集",c:"var(--c-xmas)"},antique:{n:"骨董・跳蚤",c:"var(--c-antique)"},craft:{n:"手作・農產",c:"var(--c-craft)"},trad:{n:"歲末傳統",c:"var(--c-trad)"}};
+const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const EV=[
+{n:"東京聖誕市集・新豐洲",ja:"東京クリスマスマーケット2026 in 新豊洲",c:"xmas",d:R(1,25),dt:"11/20–12/25",h:"11:00–21:30（最後入場 20:30）",p:"江東區豐洲 6 丁目",s:"百合海鷗號 新豊洲駅 步行 2 分",f:"平日 ¥1,000／週末假日 ¥1,500／12/24–25 ¥2,000（小學生 ¥500）",t:"今年新會場，主題是「海」，有聖誕金字塔和限定馬克杯。需購票入場。",lat:35.6487,lng:139.7898},
+{n:"東京聖誕市集・芝公園",ja:"東京クリスマスマーケット2026 in 芝公園",c:"xmas",d:R(4,25),dt:"12/4–12/25",h:"11:00–22:00（最後入場 21:00）",p:"都立芝公園 4 號地（御成門駅前廣場）",s:"都營三田線 御成門駅 A6 出口 步行 1 分",f:"與新豐洲相同",t:"主題是「森」，被樹林圍起來的會場，看得到東京鐵塔。",lat:35.6592,lng:139.7505},
+{n:"東京鐵塔聖誕市集",ja:"TOKYO TOWER Christmas Market 2026",c:"xmas",d:R(1,25),dt:"11/13–12/25",h:"12:00–22:00（LO 21:30）",p:"東京鐵塔 正面玄關前廣場",s:"赤羽橋駅 步行 5 分／神谷町駅 步行 7 分",f:"以官網為準",t:"就在鐵塔腳下，和芝公園會場可以一起走。",lat:35.6555,lng:139.7448},
+{n:"麻布台之丘聖誕市集",ja:"麻布台ヒルズ クリスマスマーケット",c:"xmas",d:R(1,25),dt:"11/21–12/25",h:"以官網為準",p:"麻布台之丘 中央廣場",s:"日比谷線 神谷町駅 直結",f:"免費入場（餐飲另計）",t:"約 10 公尺高的聖誕樹，周邊有不少選物店。",lat:35.6632,lng:139.7395},
+{n:"六本木之丘聖誕市集",ja:"六本木ヒルズ クリスマスマーケット2026",c:"xmas",d:R(1,25),dt:"11/21–12/25",h:"11:00–21:00",p:"六本木之丘 大屋根廣場",s:"日比谷線 六本木駅 1C 出口 直結",f:"免費入場（限定馬克杯 ¥1,700）",t:"有大屋頂，下雨天也能逛。賣德國聖誕雜貨的老店在這裡。",lat:35.6604,lng:139.7292},
+{n:"惠比壽聖誕市集",ja:"恵比寿クリスマスマルシェ",c:"xmas",d:R(1,25),dt:"11/14–12/25",h:"以官網為準",p:"惠比壽花園廣場",s:"JR 恵比寿駅 步行約 5 分（Skywalk）",f:"免費入場",t:"搭配花園廣場的大型燈飾，傍晚去最好看。",lat:35.6421,lng:139.7136},
+{n:"丸之內聖誕市集",ja:"丸の内 クリスマスマーケット",c:"xmas",d:R(1,25),dt:"11/12–12/25",h:"燈飾 16:00–24:00（行幸通小屋 11/27 起）",p:"丸之內仲通、行幸通、丸大樓一帶",s:"JR 東京駅 丸之內口 步行 1 分",f:"免費",t:"行幸通上約 15 間小屋，今年和哈利波特合作，丸大樓有燈光秀。",lat:35.6838,lng:139.7650},
+{n:"上野 東京聖誕 Advent",ja:"東京クリスマスアドベント",c:"xmas",d:R(1,25),dt:"11/6–12/25",h:"袴腰廣場 12:00–23:00／不忍池 平日 15:00–22:00・週末 12:00–22:00",p:"上野恩賜公園 袴腰廣場・不忍池",s:"京成上野駅 正面口即到／JR 上野駅 公園口 5 分",f:"免費（餐飲、馬戲另計）",t:"歐洲風小屋、上百個聖誕老人擺飾，還有戶外馬戲團。",lat:35.7110,lng:139.7720},
+{n:"晴空塔・繪本中的聖誕市集",ja:"絵本の中のクリスマスマーケット in 東京スカイツリータウン",c:"xmas",d:R(1,25),dt:"11/5–12/25",h:"11:00–22:00（LO 21:00）",p:"東京晴空街道 4F Sky Arena",s:"東武 とうきょうスカイツリー駅 即到／押上駅 直結",f:"免費",t:"繪本主題，約 15 間小屋，格林童話款馬克杯 5 種。",lat:35.7101,lng:139.8107},
+{n:"大江戶骨董市",ja:"大江戸骨董市",c:"antique",d:[12,20],dt:"12/12・12/20",h:"9:00–16:00",p:"東京國際論壇 地上廣場",s:"JR 有楽町駅 步行 1 分",f:"免費",t:"日本最大戶外骨董市，約 250 攤：和食器、和服、茶道具、古道具。下雨中止。",lat:35.6772,lng:139.7618},
+{n:"太陽市集",ja:"太陽のマルシェ",c:"craft",d:[12,13],dt:"12/12・12/13",h:"10:00–16:00",p:"月島第二兒童公園",s:"都營大江戶線 勝どき駅 A4a／A4b 出口即到",f:"免費",t:"日本各地當季蔬果、加工食品和手作小物。天候不佳可能中止。",lat:35.6580,lng:139.7768},
+{n:"赤坂蚤之市",ja:"赤坂蚤の市",c:"antique",d:[13],dt:"12/13",h:"11:00–16:00",p:"Ark Hills 卡拉揚廣場",s:"南北線 六本木一丁目駅／銀座線 溜池山王駅 步行 1 分",f:"免費",t:"歐洲古董家具、古著、珠寶，加上日本職人作品。小雨照常。",lat:35.6702,lng:139.7400},
+{n:"世田谷破爛市",ja:"世田谷のボロ市",c:"antique",d:[15,16],dt:"12/15・12/16",h:"9:00–20:00",p:"世田谷 1 丁目 破爛市通",s:"東急世田谷線 上町駅／世田谷駅 步行 3 分",f:"免費",t:"從 1578 年延續至今，約 700 攤古董、和服、二手雜貨。必吃代官餅，人非常多。",lat:35.6436,lng:139.6485},
+{n:"淺草寺 羽子板市",ja:"浅草寺 羽子板市",c:"trad",d:[17,18,19],dt:"12/17–12/19",h:"9:00–19:30（19 日至 19:00）",p:"淺草寺 境內",s:"淺草駅 步行 5 分",f:"免費",t:"三百多年的歲末市，攤位掛滿歌舞伎與生肖圖案的江戶押繪羽子板。",lat:35.7148,lng:139.7967},
+{n:"GladMarche 手作市",ja:"GladMarche",c:"craft",d:[19],dt:"12/19",h:"10:00–16:00",p:"東京國際論壇 地上廣場 B 區",s:"JR 有楽町駅 步行 1 分",f:"免費",t:"耳環、項鍊等手作飾品和生活小物，最多 65 攤。下雨中止。",lat:35.6738,lng:139.7668},
+{n:"雜司谷手創市",ja:"雑司ヶ谷手創り市",c:"craft",d:[20],dt:"12/20",h:"10:00–16:00",p:"雜司谷 鬼子母神堂",s:"副都心線 雑司が谷駅／都電 鬼子母神前 步行 5 分",f:"免費",t:"在老寺院境內擺攤：陶器、布小物、木工。下雨中止，當天早上看主辦公告。",lat:35.7205,lng:139.7155},
+{n:"池上日和",ja:"池上日和",c:"craft",d:[20],dt:"12/20",h:"10:00–15:00",p:"池上本門寺",s:"東急池上線 池上駅 步行 10 分",f:"免費",t:"在地小店與手作職人，順著參道一路逛上本門寺。",lat:35.5795,lng:139.7055},
+{n:"藥研堀 歲之市",ja:"薬研堀 歳の市",c:"trad",d:[26,27,28],dt:"12/26–12/28",h:"以寺方公告為準",p:"藥研堀不動院 周邊",s:"都營淺草線 東日本橋駅 步行 5 分",f:"免費",t:"賣正月裝飾的年末市，28 日有「納め不動」。",lat:35.6925,lng:139.7850}
+].map((e,i)=>({...e,i:i+1}));
+const BASES=[["BASE 01 淺草",35.7120,139.7930,1],["BASE 02 中野",35.6905,139.6740,-1]];/* label: 1=below, -1=above */
+const TRIP=[11,12,13,14,15];
+let day=0,tripOnly=true,sel=null;const on={xmas:true,antique:true,craft:true,trad:true};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const wd=d=>"日一二三四五六"[new Date(2026,11,d).getDay()];
+
+/* map */
+const L0=139.635,L1=139.828,A0=35.572,A1=35.748,W=1000,K=Math.cos(35.66*Math.PI/180),H=Math.round(W*(A1-A0)/((L1-L0)*K));
+const P=(a,l)=>[(l-L0)/(L1-L0)*W,(A1-a)/(A1-A0)*H];
+const path=(pts,close)=>pts.map((p,i)=>(i?"L":"M")+P(p[0],p[1]).map(v=>v.toFixed(1)).join(" ")).join("")+(close?"Z":"");
+const YM=[[35.6812,139.7671],[35.6917,139.7709],[35.6984,139.7731],[35.7138,139.7773],[35.7278,139.7710],[35.7381,139.7608],[35.7365,139.7470],[35.7334,139.7393],[35.7295,139.7109],[35.7126,139.7038],[35.6896,139.7006],[35.6830,139.7020],[35.6702,139.7027],[35.6580,139.7016],[35.6467,139.7101],[35.6337,139.7156],[35.6262,139.7236],[35.6285,139.7387],[35.6457,139.7476],[35.6555,139.7570],[35.6663,139.7583],[35.6751,139.7630]];
+const STN=[["池袋",35.7295,139.7109,-1],["新宿",35.6896,139.7006,1],["澀谷",35.6580,139.7016,-1],["品川",35.6285,139.7387,1]];
+const BAY=[[35.572,139.749],[35.600,139.750],[35.620,139.755],[35.638,139.764],[35.634,139.780],[35.636,139.800],[35.630,139.828],[35.572,139.828]];
+const SUMIDA=[[35.748,139.806],[35.722,139.803],[35.706,139.797],[35.690,139.788],[35.676,139.784],[35.666,139.777],[35.655,139.771],[35.641,139.766]];
+const TAMA=[[35.605,139.635],[35.585,139.675],[35.574,139.700],[35.572,139.706]];
+const map=$("map");map.setAttribute("viewBox",`0 0 ${W} ${H}`);
+function drawMap(){
+  let s=`<path class="water" d="${path(BAY,1)}"/><path class="river" d="${path(SUMIDA)}"/><path class="river" d="${path(TAMA)}"/><path class="loop" d="${path(YM,1)}"/>`;
+  let[x,y]=P(35.598,139.792);s+=`<text class="area" x="${x}" y="${y}" text-anchor="middle">TOKYO BAY</text>`;
+  [x,y]=P(35.738,139.812);s+=`<text class="area" x="${x}" y="${y}" text-anchor="middle">SUMIDA</text>`;
+  for(const[n,a,l,side]of STN){[x,y]=P(a,l);s+=`<circle class="stn" cx="${x}" cy="${y}" r="8"/><text class="lbl" x="${x+side*16}" y="${y+8}" text-anchor="${side>0?"start":"end"}">${n}</text>`}
+  const bg=innerWidth<=600;for(const[n,a,l,side]of BASES){[x,y]=P(a,l);s+=`<g class="base"><rect x="${x-9}" y="${y-9}" width="18" height="18"/><text x="${side>0?x+10:x}" y="${side>0?y+(bg?44:34):y-(bg?22:18)}" text-anchor="${side>0?"end":"middle"}">${n}</text></g>`}
+  s+=EV.map(e=>{const[x,y]=P(e.lat,e.lng);return`<g class="pin" data-i="${e.i}" tabindex="0" role="button" aria-label="${esc(e.n)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="18" fill="${CAT[e.c].c}"/><text>${e.i}</text></g>`}).join("")+`<g id="tip" class="tip"></g>`;
+  map.innerHTML=s;
+}
+function drawDays(){
+  let s=`<button class="day all" data-d="0" aria-pressed="${day===0}">整月</button>`;
+  for(let d=1;d<=31;d++){const w=new Date(2026,11,d).getDay();s+=`<button class="day${w%6===0?" we":""}${TRIP.includes(d)?" trip":""}" data-d="${d}" aria-pressed="${day===d}" aria-label="12月${d}日"><b>${d}</b><i>${wd(d)}</i></button>`}
+  $("days").innerHTML=s;
+}
+function drawCats(){$("cats").innerHTML=`<button class="chip trip" id="trip" aria-pressed="${tripOnly}">旅程 12/11–15</button>`+Object.entries(CAT).map(([k,v])=>`<button class="chip" style="--c:${v.c}" data-c="${k}" aria-pressed="${on[k]}">${v.n}</button>`).join("")}
+const pin=`<svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>`;
+function drawList(){
+  $("list").innerHTML=EV.map(e=>{const first=e.d[0]===1?"12/1":e.dt.split(/[・–]/)[0];const inTrip=e.d.some(d=>TRIP.includes(d));return`<li class="stop" id="ev${e.i}" style="--c:${CAT[e.c].c}">
+  <div class="stime"><b>${esc(first)}</b><span class="num">${esc(e.dt)}</span><span class="no">${e.i}</span></div>
+  <div class="sbody"><h3>${esc(e.n)}<span class="tag">${CAT[e.c].n}</span>${inTrip?'<span class="tag trip">旅程中</span>':""}</h3><p class="ja" lang="ja">${esc(e.ja)}</p>
+  <p class="hrs">${esc(e.h)}</p><p class="detail">${esc(e.t)}</p>
+  <dl class="meta"><dt>地點</dt><dd>${esc(e.p)}</dd><dt>車站</dt><dd>${esc(e.s)}</dd><dt>入場</dt><dd>${esc(e.f)}</dd></dl>
+  <div class="sact"><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.ja)}" target="_blank" rel="noopener">Google 地圖${pin}</a><button class="btn locate" data-i="${e.i}">在地圖上看</button></div></div></li>`}).join("");
+}
+function visible(e){if(!on[e.c])return false;if(day)return e.d.includes(day);if(tripOnly)return e.d.some(d=>TRIP.includes(d));return true}
+function update(){
+  let n=0;
+  for(const e of EV){const v=visible(e);if(v)n++;$("ev"+e.i).classList.toggle("off",!v);map.querySelector(`.pin[data-i="${e.i}"]`).classList.toggle("off",!v)}
+  $("n").textContent=n;$("mc").textContent=$("lc").textContent=n;
+  $("nl").textContent=day?`個市集在 12/${day}（${wd(day)}）有開`:tripOnly?"個市集在旅程 12/11–15 期間有開":"個市集在十二月";
+  $("empty").hidden=n>0;
+  if(sel&&!visible(EV[sel-1]))select(null);
+}
+function select(i,scrollTo){
+  sel=i;
+  map.querySelectorAll(".pin").forEach(p=>p.classList.toggle("sel",+p.dataset.i===i));
+  document.querySelectorAll(".stop").forEach(c=>c.classList.toggle("sel",c.id==="ev"+i));
+  const tip=$("tip");tip.innerHTML="";if(!i)return;
+  const e=EV[i-1],[x,y]=P(e.lat,e.lng),p=map.querySelector(`.pin[data-i="${i}"]`);p.parentNode.insertBefore(p,tip);
+  const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.textContent=e.n;tip.appendChild(t);
+  const big=innerWidth<=600,off=big?50:34,w=t.getComputedTextLength(),left=x+off+w>W-8;
+  t.setAttribute("x",left?x-off:x+off);t.setAttribute("y",y+(big?12:8));t.setAttribute("text-anchor",left?"end":"start");
+  const rm=matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+  if(scrollTo==="card")$("ev"+i).scrollIntoView({behavior:rm,block:"start"});
+  if(scrollTo==="map")map.scrollIntoView({behavior:rm,block:"center"});
+}
+drawMap();drawDays();drawCats();drawList();update();
+{const b=$("days").querySelector('[data-d="11"]');if(b)$("days").scrollLeft=b.offsetLeft-$("days").offsetLeft-56}
+$("days").addEventListener("click",ev=>{const b=ev.target.closest(".day");if(!b)return;day=+b.dataset.d;if(day)tripOnly=false;const sl=$("days").scrollLeft;drawDays();drawCats();$("days").scrollLeft=sl;update()});
+$("cats").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;if(b.id==="trip"){tripOnly=!tripOnly;day=0;const sl=$("days").scrollLeft;drawDays();$("days").scrollLeft=sl;b.setAttribute("aria-pressed",tripOnly)}else{on[b.dataset.c]=!on[b.dataset.c];b.setAttribute("aria-pressed",on[b.dataset.c])}update()});
+map.addEventListener("click",ev=>{const p=ev.target.closest(".pin");if(p&&!p.classList.contains("off"))select(+p.dataset.i,"card")});
+map.addEventListener("keydown",ev=>{const p=ev.target.closest(".pin");if(p&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();select(+p.dataset.i,"card")}});
+$("list").addEventListener("click",ev=>{const b=ev.target.closest(".locate");if(b)select(+b.dataset.i,"map")});
+}
+</script>
+</body>
+</html>
