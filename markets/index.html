@@ -258,7 +258,7 @@ const EV=[
 {n:"池上日和",ja:"池上日和",c:"craft",d:[20],dt:"12/20",h:"10:00–15:00",p:"池上本門寺",s:"東急池上線 池上駅 步行 10 分",f:"免費",t:"在地小店與手作職人，順著參道一路逛上本門寺。",lat:35.5795,lng:139.7055},
 {n:"藥研堀 歲之市",ja:"薬研堀 歳の市",c:"trad",d:[26,27,28],dt:"12/26–12/28",h:"以寺方公告為準",p:"藥研堀不動院 周邊",s:"都營淺草線 東日本橋駅 步行 5 分",f:"免費",t:"賣正月裝飾的年末市，28 日有「納め不動」。",lat:35.6925,lng:139.7850}
 ].map((e,i)=>({...e,i:i+1}));
-const BASES=[["BASE 01 淺草",35.7120,139.7930,1],["BASE 02 中野",35.6905,139.6740,-1]];/* label: 1=below, -1=above */
+const BASES=[["BASE 01 吾妻橋",35.7095,139.8013,1],["BASE 02 中野",35.6905,139.6740,-1]];/* label: 1=below, -1=above */
 const TRIP=[11,12,13,14,15];
 let day=0,tripOnly=true,sel=null;const on={xmas:true,antique:true,craft:true,trad:true};
 const $=id=>document.getElementById(id);
@@ -301,7 +301,7 @@ function drawList(){
   <div class="sact"><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.ja)}" target="_blank" rel="noopener">Google 地圖${pin}</a><button class="btn locate" data-i="${e.i}">在地圖上看</button></div></div></li>`}).join("");
 }
 const LOCS=[
-{k:"asakusa",n:"淺草",s:"BASE 01・12/11",lat:35.7120,lng:139.7930,w:"淺草周邊：晴空塔、上野一帶都近"},
+{k:"asakusa",n:"淺草・吾妻橋",s:"BASE 01・12/11",lat:35.7095,lng:139.8013,w:"淺草周邊：晴空塔、上野一帶都近"},
 {k:"nakano",n:"中野",s:"BASE 02・12/12–15",lat:35.6905,lng:139.6740,w:"中野出發：丸之內線／中央線往市中心"},
 {k:"shinjuku",n:"新宿",s:"SHINJUKU",lat:35.6896,lng:139.7006,w:"新宿出發：往澀谷、六本木、世田谷都順"},
 {k:"tokyo",n:"東京站・銀座",s:"MARUNOUCHI",lat:35.6812,lng:139.7671,w:"東京站周邊：丸之內、有樂町步行可到"},
